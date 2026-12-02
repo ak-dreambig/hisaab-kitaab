@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frontend/public/bab-e-khyber-gate.png" alt="Bab-e-Khyber gate" width="640">
+</p>
+
 # Hisaab Kitaab
 
 **Ask KPRA law. Get the answer.**
