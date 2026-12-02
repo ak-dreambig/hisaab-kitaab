@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/bab-e-khyber-gate.png" alt="Bab-e-Khyber gate" width="640">
+  <img src="frontend/public/bab-e-khyber-gate.png" alt="Bab-e-Khyber gate" width="480">
 </p>
 
 # Hisaab Kitaab
