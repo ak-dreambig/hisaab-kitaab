@@ -26,6 +26,7 @@ Run from this directory:
 """
 import asyncio
 import json
+import os
 import sys
 import pathlib
 from contextlib import asynccontextmanager
@@ -47,11 +48,21 @@ from schemas import (
 # Exact origins only. Dev: Vite on 5173, CRA/Next on 3000. Production
 # must replace this list with the real frontend domain; "*" plus
 # credentials is rejected by browsers and is never used here.
+# Production origins for the deployed frontend (Vercel) are listed here.
+# Extra origins can be added with the ALLOWED_ORIGINS env var
+# (comma-separated) without a code change.
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:3000",
+    "https://hisaab-kitaab-iota-nine.vercel.app",
+    "https://hisaab-kitaab-ak-dreambig.vercel.app",
+    "https://hisaab-kitaab-gu9u50ahe-ak-dreambig.vercel.app",
+] + [
+    origin.strip()
+    for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
 ]
 
 
