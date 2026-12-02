@@ -1,0 +1,458 @@
+{
+  "tfidf": [
+    {
+      "id": "Q01",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule items 32-33"
+    },
+    {
+      "id": "Q02",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.2 Definitions (part 9/14)"
+    },
+    {
+      "id": "Q03",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.4 Requirement of registration"
+    },
+    {
+      "id": "Q04",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule items 4-6"
+    },
+    {
+      "id": "Q05",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule"
+    },
+    {
+      "id": "Q06",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q07",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q08",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q09",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.96 Payment of tax"
+    },
+    {
+      "id": "Q10",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q11",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4)"
+    },
+    {
+      "id": "Q12",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.127 Payment of tax and filing of return"
+    },
+    {
+      "id": "Q13",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.182 Payment of tax and filing of return"
+    },
+    {
+      "id": "Q14",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.85 Invoicing"
+    },
+    {
+      "id": "Q15",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.52 Appeal to the High Court (part 12/19)"
+    },
+    {
+      "id": "Q16",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.6 Extent of withholding in other cases"
+    },
+    {
+      "id": "Q17",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.12 Conditions for withholding from unregistered service providers"
+    },
+    {
+      "id": "Q18",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.4 Services not subject to withholding"
+    },
+    {
+      "id": "Q19",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.10 Procedure for accounting and deposit of withheld amount of sales tax on services under different accounting systems of the Federal and Provincial Government (part 1/6)"
+    },
+    {
+      "id": "Q20",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.149 Special Audit"
+    },
+    {
+      "id": "Q21",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.55 Exemption from penalty and default surcharge"
+    },
+    {
+      "id": "Q22",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals)"
+    },
+    {
+      "id": "Q23",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.72 Deposit of the tax demand while appeal is pending"
+    },
+    {
+      "id": "Q24",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.4 Application of principles of origin and reverse charge in certain situations"
+    },
+    {
+      "id": "Q25",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax"
+    }
+  ],
+  "dense": [
+    {
+      "id": "Q01",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule items 32-33"
+    },
+    {
+      "id": "Q02",
+      "verdict": "partial",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.50 Registration"
+    },
+    {
+      "id": "Q03",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.103 Registration"
+    },
+    {
+      "id": "Q04",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule items 6-8"
+    },
+    {
+      "id": "Q05",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.11 Exemptions"
+    },
+    {
+      "id": "Q06",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q07",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q08",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q09",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule"
+    },
+    {
+      "id": "Q10",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q11",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4)"
+    },
+    {
+      "id": "Q12",
+      "verdict": "partial",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.15 Electronic filing of return (part 1/4)"
+    },
+    {
+      "id": "Q13",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.39 Return"
+    },
+    {
+      "id": "Q14",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.34 Issuance of tax invoices"
+    },
+    {
+      "id": "Q15",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 4/5)"
+    },
+    {
+      "id": "Q16",
+      "verdict": "partial",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q17",
+      "verdict": "partial",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.9 Registration of withholding agents of different categories"
+    },
+    {
+      "id": "Q18",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.4 Services not subject to withholding"
+    },
+    {
+      "id": "Q19",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.10 Procedure for accounting and deposit of withheld amount of sales tax on services under different accounting systems of the Federal and Provincial Government (part 3/6)"
+    },
+    {
+      "id": "Q20",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.147 Distribution and follow-up of audit report"
+    },
+    {
+      "id": "Q21",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.54 Default surcharge"
+    },
+    {
+      "id": "Q22",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.70 Disposal of appeals by the Appellate Tribunal"
+    },
+    {
+      "id": "Q23",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.72 Deposit of the tax demand while appeal is pending"
+    },
+    {
+      "id": "Q24",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.4 Application of principles of origin and reverse charge in certain situations"
+    },
+    {
+      "id": "Q25",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax"
+    }
+  ],
+  "blend": [
+    {
+      "id": "Q01",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule items 32-33"
+    },
+    {
+      "id": "Q02",
+      "verdict": "partial",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.50 Registration"
+    },
+    {
+      "id": "Q03",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.4 Requirement of registration"
+    },
+    {
+      "id": "Q04",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule items 4-6"
+    },
+    {
+      "id": "Q05",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule items 32-33"
+    },
+    {
+      "id": "Q06",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q07",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q08",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q09",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 First Schedule"
+    },
+    {
+      "id": "Q10",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 Second Schedule"
+    },
+    {
+      "id": "Q11",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4)"
+    },
+    {
+      "id": "Q12",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.127 Payment of tax and filing of return"
+    },
+    {
+      "id": "Q13",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.39 Return"
+    },
+    {
+      "id": "Q14",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.85 Invoicing"
+    },
+    {
+      "id": "Q15",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.52 Appeal to the High Court (part 3/19)"
+    },
+    {
+      "id": "Q16",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.6 Extent of withholding in other cases"
+    },
+    {
+      "id": "Q17",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.12 Conditions for withholding from unregistered service providers"
+    },
+    {
+      "id": "Q18",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.4 Services not subject to withholding"
+    },
+    {
+      "id": "Q19",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Withholding-Reg-2024 s.10 Procedure for accounting and deposit of withheld amount of sales tax on services under different accounting systems of the Federal and Provincial Government (part 1/6)"
+    },
+    {
+      "id": "Q20",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.149 Special Audit"
+    },
+    {
+      "id": "Q21",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.54 Default surcharge"
+    },
+    {
+      "id": "Q22",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals)"
+    },
+    {
+      "id": "Q23",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.72 Deposit of the tax demand while appeal is pending"
+    },
+    {
+      "id": "Q24",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.4 Application of principles of origin and reverse charge in certain situations"
+    },
+    {
+      "id": "Q25",
+      "verdict": "correct",
+      "recall5": true,
+      "top": "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax"
+    }
+  ]
+}

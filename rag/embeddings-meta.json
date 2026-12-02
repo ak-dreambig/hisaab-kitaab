@@ -1,0 +1,10 @@
+{
+  "n_chunks": 1102,
+  "tfidf_shape": [
+    1102,
+    25833
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "fallback": null
+}

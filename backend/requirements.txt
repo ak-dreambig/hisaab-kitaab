@@ -1,0 +1,11 @@
+fastapi>=0.165
+uvicorn>=0.55
+sse-starlette>=3.7
+# RAG dependencies (retrieval, rate table, chunk loading)
+scikit-learn>=1.9
+scipy>=1.18
+numpy>=2.5
+pymupdf>=1.28
+# sentence-transformers is only used for the optional dense retrieval mode.
+# The default TF-IDF mode does not need it, but install it for eval parity.
+sentence-transformers>=6.3

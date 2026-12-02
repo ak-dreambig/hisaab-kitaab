@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Jameel Noori Nastaleeq, Pakistan's most widely used Urdu Nastaliq face,
+ * the closest standard digital match to the bold hand-drawn "باب خیبر"
+ * calligraphy in the reference artwork. Display face only for the hero
+ * "حساب کتاب" (and the sidebar brand in Urdu mode); the file is ~5.5 MB,
+ * so it loads with font-display: swap and Noto Nastaliq Urdu stays the
+ * body face for general Urdu text. Freeware, free for personal and
+ * educational use; no explicit commercial licence text in the file. */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('/fonts/JameelNooriNastaleeqRegular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Jameel Noori Nastaleeq Kasheeda, the stretched display variant of the
+ * face above. Its long horizontal kashida sweeps are what the hand-drawn
+ * "باب خیبر" calligraphy in the reference artwork does with the baseline
+ * of the lower word, so the hero "حساب کتاب" uses this face only. Same
+ * freeware status as the regular face. Self-hosted woff2 converted from
+ * the TTF on jameelnoori.com (family name in the file: "Jameel Noori
+ * Kasheeda"). */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda';
+  src: url('/fonts/JameelNooriNastaleeqKasheeda.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * KPRA tokens, locked by ~/workspace/custom-skills/kpra-ui/SKILL.md.
+ * Light-first; .dark overrides. shadcn's semantic vars are mapped onto
+ * the same palette so copied shadcn components render in KPRA colours.
+ */
+:root {
+  /* KPRA tokens */
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --primary: #1e3a8a;
+  --primary-deep: #2a3b4e;
+  --link: #1d4ed8;
+  --accent: #b45309;
+  --gold-border: #c4a35a;
+  --computed: #059669;
+  --computed-bg: #ecfdf5;
+  --computed-border: #10b981;
+  --quote-bg: #eff6ff;
+  --user: #e8eef7;
+  --warn-text: #92400e;
+  --warn-bg: #fef3c7;
+  --error: #8b1a1a;
+  --border: #e2e8f0;
+  --focus: #2563eb;
+  color-scheme: light;
+
+  /* shadcn semantic vars, mapped to the KPRA palette */
+  --background: #f6f8fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eef7;
+  --secondary-foreground: #0f172a;
+  --muted-foreground: #475569;
+  --accent-foreground: #92400e;
+  --destructive: #8b1a1a;
+  --input: #e2e8f0;
+  --ring: #2563eb;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #1e3a8a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eef7;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #2563eb;
+}
+
+.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --ink: #e2e8f0;
+  --muted: #cbd5e1;
+  --faint: #94a3b8;
+  --primary: #93c5fd;
+  --primary-deep: #dbeafe;
+  --link: #93c5fd;
+  --accent: #d97706;
+  --gold-border: #c4a35a;
+  --computed: #34d399;
+  --computed-bg: #064e3b;
+  --computed-border: #10b981;
+  --quote-bg: #172554;
+  --user: #24344d;
+  --warn-text: #fcd34d;
+  --warn-bg: #451a03;
+  --error: #fca5a5;
+  --border: #334155;
+  --focus: #60a5fa;
+  color-scheme: dark;
+
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  --card: #1e293b;
+  --card-foreground: #e2e8f0;
+  --popover: #1e293b;
+  --popover-foreground: #e2e8f0;
+  --primary-foreground: #0f172a;
+  --secondary: #24344d;
+  --secondary-foreground: #e2e8f0;
+  --muted-foreground: #cbd5e1;
+  --accent-foreground: #fcd34d;
+  --destructive: #fca5a5;
+  --input: #334155;
+  --ring: #60a5fa;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #93c5fd;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #24344d;
+  --sidebar-accent-foreground: #e2e8f0;
+  --sidebar-border: #334155;
+  --sidebar-ring: #60a5fa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --color-gold-border: var(--gold-border);
+  --color-computed: var(--computed);
+  --color-computed-bg: var(--computed-bg);
+  --color-computed-border: var(--computed-border);
+  --color-quote-bg: var(--quote-bg);
+  --color-user: var(--user);
+  --color-warn-text: var(--warn-text);
+  --color-warn-bg: var(--warn-bg);
+  --color-error: var(--error);
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Urdu mode: Nastaliq for interface text, with a taller line-height
+ * (Nastaliq glyphs are tall and clip at normal line-heights). The law,
+ * citations and figures stay in English either way. */
+[dir='rtl'] {
+  --font-sans: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Inter',
+    ui-sans-serif, system-ui, sans-serif;
+}
+[dir='rtl'] body {
+  line-height: 2;
+}
+[dir='rtl'] input,
+[dir='rtl'] textarea,
+[dir='rtl'] button {
+  line-height: 1.9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  button {
+    touch-action: manipulation;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .answer-body {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  /* Blinking block cursor at the end of a streaming answer */
+  .stream-cursor::after {
+    content: "▋";
+    margin-left: 2px;
+    color: var(--primary);
+    animation: kpra-blink 1s steps(2, start) infinite;
+  }
+  @keyframes kpra-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stream-cursor::after {
+      animation: none;
+    }
+  }
+}

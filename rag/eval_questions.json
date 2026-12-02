@@ -1,0 +1,406 @@
+[
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.30",
+    "group": "registration",
+    "id": "Q01",
+    "keywords": [
+      "registration",
+      "registered person"
+    ],
+    "question": "I run a software house in Peshawar, do I need KPRA registration as well as FBR registration?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.4",
+    "group": "registration",
+    "id": "Q02",
+    "keywords": [
+      "place",
+      "origin",
+      "supply",
+      "Punjab"
+    ],
+    "question": "I provide services from Peshawar to a client in Lahore, KPRA or PRA?"
+  },
+  {
+    "expected_doc": "KP-STS-Regulations-2024",
+    "expected_section": "registration",
+    "group": "registration",
+    "id": "Q03",
+    "keywords": [
+      "registration",
+      "requirement"
+    ],
+    "question": "I am a freelancer and sole proprietor, is there a turnover threshold for KPRA registration?",
+    "acceptable": [
+      [
+        "KPSTSA-2022-2026",
+        "s.29"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.9",
+    "group": "registration",
+    "id": "Q04",
+    "keywords": [
+      "fifteen per cent",
+      "standard",
+      "Second Schedule"
+    ],
+    "question": "My service is not listed in the Second Schedule, is it taxable at 15 percent?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "First Schedule",
+    "group": "registration",
+    "id": "Q05",
+    "keywords": [
+      "export",
+      "foreign exchange",
+      "exempt"
+    ],
+    "question": "I only export IT services and get paid in foreign exchange, are they exempt?",
+    "acceptable": [
+      [
+        "KPSTSA-2022-2026",
+        "First Schedule"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "rates",
+    "id": "Q06",
+    "keywords": [
+      "restaurant",
+      "card",
+      "ten percent",
+      "Six"
+    ],
+    "question": "What is the KPRA rate for a restaurant bill paid by card versus cash?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "rates",
+    "id": "Q07",
+    "keywords": [
+      "construction",
+      "contractor",
+      "Five percent",
+      "Four percent"
+    ],
+    "question": "What rate should a construction contractor charge on a private project versus a government ADP project approved in 2026?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "rates",
+    "id": "Q08",
+    "keywords": [
+      "health",
+      "hospital",
+      "laborator",
+      "Two Percent"
+    ],
+    "question": "What is the sales tax on a private hospital bill or lab test in 2026-27?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "rates",
+    "id": "Q09",
+    "keywords": [
+      "beauty",
+      "salon",
+      "Five Percent",
+      "non-corporate"
+    ],
+    "question": "I am a non-corporate beauty salon, is the rate 5 percent or 15 percent?",
+    "acceptable": [
+      [
+        "KP-STS-Regulations-2024",
+        "s.92"
+      ],
+      [
+        "KP-STS-Regulations-2024",
+        "s.96"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "rates",
+    "id": "Q10",
+    "keywords": [
+      "rent",
+      "immovable property",
+      "Three"
+    ],
+    "question": "What is the rate for renting out my shop of 400 square feet?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.18",
+    "group": "invoicing",
+    "id": "Q11",
+    "keywords": [
+      "input tax",
+      "adjustment",
+      "reduced rate"
+    ],
+    "question": "Can I claim input tax if I charge the 5 percent IT services rate?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.21",
+    "group": "invoicing",
+    "id": "Q12",
+    "keywords": [
+      "return",
+      "18th",
+      "15th",
+      "due date"
+    ],
+    "question": "How do I file a KPRA monthly return, and what are the 15th and 18th deadlines?",
+    "acceptable": [
+      [
+        "KP-STS-Regulations-2024",
+        "s.18"
+      ],
+      [
+        "KP-STS-Regulations-2024",
+        "s.127"
+      ],
+      [
+        "KP-STS-Regulations-2024",
+        "s.132"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.21",
+    "group": "invoicing",
+    "id": "Q13",
+    "keywords": [
+      "return",
+      "revised",
+      "nil"
+    ],
+    "question": "How do I file a nil return and can I revise a submitted return?",
+    "acceptable": [
+      [
+        "KP-STS-Regulations-2024",
+        "s.18"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.34",
+    "group": "invoicing",
+    "id": "Q14",
+    "keywords": [
+      "invoice",
+      "RIMS",
+      "e-invoicing"
+    ],
+    "question": "What must be on a KPRA tax invoice, do I need RIMS or a QR code?",
+    "acceptable": [
+      [
+        "KP-STS-Regulations-2024",
+        "s.85"
+      ],
+      [
+        "KP-STS-Regulations-2024",
+        "s.116"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.53",
+    "group": "invoicing",
+    "id": "Q15",
+    "keywords": [
+      "penalty",
+      "late",
+      "return",
+      "Rs"
+    ],
+    "question": "I missed the return deadline by 5 days, what is the penalty?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.14",
+    "group": "withholding",
+    "id": "Q16",
+    "keywords": [
+      "withholding",
+      "government",
+      "deduct",
+      "special procedure"
+    ],
+    "question": "I am a government department paying a consultant, how much KPRA tax do I withhold?",
+    "acceptable": [
+      [
+        "KP-STS-Withholding-Reg-2024",
+        "s.5"
+      ],
+      [
+        "KP-STS-Withholding-Reg-2024",
+        "s.6"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.14",
+    "group": "withholding",
+    "id": "Q17",
+    "keywords": [
+      "withholding",
+      "unregistered",
+      "deduct"
+    ],
+    "question": "My supplier is unregistered, do I withhold 50 percent or 100 percent?",
+    "acceptable": [
+      [
+        "KP-STS-Withholding-Reg-2024",
+        "s.5"
+      ],
+      [
+        "KP-STS-Withholding-Reg-2024",
+        "s.6"
+      ],
+      [
+        "KP-STS-Withholding-Reg-2024",
+        "s.12"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KP-STS-Withholding-Reg-2024",
+    "expected_section": "s.4",
+    "group": "withholding",
+    "id": "Q18",
+    "keywords": [
+      "telecom",
+      "banking",
+      "courier",
+      "not subject to withholding"
+    ],
+    "question": "Is withholding applicable on telecom, banking or courier services?"
+  },
+  {
+    "expected_doc": "KP-STS-Withholding-Reg-2024",
+    "expected_section": "s.10",
+    "group": "withholding",
+    "id": "Q19",
+    "keywords": [
+      "deposit",
+      "withheld",
+      "accounting"
+    ],
+    "question": "Where do I deposit withheld KPRA tax, and under what head?"
+  },
+  {
+    "expected_doc": "KP-STS-Regulations-2024",
+    "expected_section": "s.138",
+    "group": "audit",
+    "id": "Q20",
+    "keywords": [
+      "audit",
+      "scope",
+      "records"
+    ],
+    "question": "KPRA sent me a show-cause or audit notice, what do I do first and what records do I need?",
+    "acceptable": [
+      [
+        "KPSTSA-2022-2026",
+        "s.38"
+      ],
+      [
+        "KPSTSA-2022-2026",
+        "s.37"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.54",
+    "group": "audit",
+    "id": "Q21",
+    "keywords": [
+      "default surcharge",
+      "24",
+      "per cent per annum"
+    ],
+    "question": "What is the default surcharge if I pay 3 months late on Rs 100,000?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.66",
+    "group": "appeals",
+    "id": "Q22",
+    "keywords": [
+      "appeal",
+      "Collector",
+      "Tribunal",
+      "30 days",
+      "60 days"
+    ],
+    "question": "How do I appeal an assessment of Rs 3 million versus Rs 8 million, Collector Appeals or Tribunal, and within how many days?",
+    "acceptable": [
+      [
+        "KP-STS-Regulations-2024",
+        "s.165"
+      ]
+    ]
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.72",
+    "group": "appeals",
+    "id": "Q23",
+    "keywords": [
+      "stay",
+      "recovery",
+      "appeal",
+      "deposit"
+    ],
+    "question": "Can I get a stay of recovery while my appeal is pending?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "s.4",
+    "group": "cross-province",
+    "id": "Q24",
+    "keywords": [
+      "place",
+      "origin",
+      "supply",
+      "province"
+    ],
+    "question": "My client is in Sindh but my office is in KP, which authority taxes the service and will I be double taxed?"
+  },
+  {
+    "expected_doc": "KPSTSA-2022-2026",
+    "expected_section": "Second Schedule",
+    "group": "change-of-law",
+    "id": "Q25",
+    "keywords": [
+      "May 2026",
+      "July 2026",
+      "effective",
+      "rate"
+    ],
+    "question": "The rate for my service changed in May and July 2026, which rate applies to a service supplied in June 2026?"
+  }
+]

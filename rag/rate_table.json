@@ -1,0 +1,1720 @@
+{
+  "meta": {
+    "source_document": "KP Sales Tax on Services Act 2022 (consolidated, updated to Finance Act 2026), Second Schedule Part I and Part II, PDF pages 70-88",
+    "standard_rate_source": "s.9, PDF page 13",
+    "currency": "PKR",
+    "note": "One row per rate. Serials with sub-clauses at different rates have one row per sub-clause. Rows with rate_percent 0 are full exemptions stated in the schedule. input_tax_adjustable is false wherever the schedule text says 'without any input tax adjustment'; true only where the schedule text does not disallow it (serial 1 Part I, serial 32, and standard-rate rows). See rate_table_verify.md for the exact quoted wording behind every row and for flagged ambiguities.",
+    "row_count": 85
+  },
+  "rows": [
+    {
+      "item": "s.9",
+      "service": "Standard rate (all taxable services not in the Second Schedule)",
+      "condition": "Applies to every taxable service not listed in the Second Schedule at a different rate; also applies where a schedule entry expressly says corporate entities or a named case pays the standard rate.",
+      "input_tax_adjustable": true,
+      "effective_from": "2026-07-01",
+      "source": "KP Sales Tax on Services Act 2022, s.9, as in force 1 July 2026",
+      "source_page": 13,
+      "keywords": [
+        "standard",
+        "rate",
+        "general"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "1",
+      "service": "Telecommunication and similar, allied or ancillary services (telephone, messaging, bandwidth, internet, broadband, DCNS, LDI, cable TV / IPTV via ISP, vehicle tracking and alarm services, and all other similar services)",
+      "condition": "All telecommunication and similar, allied or ancillary services listed in Part I serial 1(a)-(n). Incoming international calls: charges received by telecom providers abroad are taxed on tax-fraction basis only to the extent shared or received by domestic providers, treating the shared/received charges as tax-inclusive.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part I serial 1",
+      "source_page": 70,
+      "keywords": [
+        "telecom",
+        "telecommunication",
+        "telephone",
+        "mobile",
+        "cellular",
+        "internet",
+        "broadband",
+        "bandwidth",
+        "sms",
+        "isp",
+        "cable",
+        "iptv",
+        "tracking"
+      ],
+      "rate_percent": 19.5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(i)",
+      "service": "Non-corporate hostels and messes (whole range of services including accommodation, food supplies and laundry)",
+      "condition": "Provided by non-corporate hostels and messes. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(i)",
+      "source_page": 71,
+      "keywords": [
+        "hostel",
+        "mess",
+        "accommodation",
+        "food"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(ii)",
+      "service": "Non-corporate stand-alone restaurants, hotels or chains of such hotels (guest houses, lodges, motels, resorts, farm-houses, motorway/highway-side accommodation, restaurants including food supply chains, ice cream parlors)",
+      "condition": "Non-corporate providers. Rate is 10% except where payment is received through debit/credit/prepaid card, mobile wallet, QR scanning or online banking payment (see serial 2 digital-payment row, 6%). No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(ii)",
+      "source_page": 71,
+      "keywords": [
+        "restaurant",
+        "hotel",
+        "guest",
+        "lodge",
+        "motel",
+        "resort",
+        "farmhouse",
+        "ice",
+        "cream",
+        "parlor",
+        "food"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(ii)/(iii)",
+      "service": "Restaurant and hotel services, and club services, where payment is received digitally",
+      "condition": "Payment against restaurant and hotel services received through debit, credit or prepaid cards, mobile wallets or QR scanning, including online payments through banking channel in the declared business bank accounts. No input tax adjustment or refund admissible. Clarification I extends the same 6% rate to corporate sector entities providing services throughout the provinces on the same payment condition; where payment is received in cash, the applicable rate is the standard rate of tax.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 2(iii) proviso",
+      "source_page": 71,
+      "keywords": [
+        "restaurant",
+        "hotel",
+        "card",
+        "debit",
+        "credit",
+        "prepaid",
+        "wallet",
+        "qr",
+        "online",
+        "payment",
+        "club"
+      ],
+      "rate_percent": 6,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(iv)",
+      "service": "Traditional non-corporate restaurants (Dhaba, hut-type or road/street-side non-air-conditioned restaurants serving limited pre-cooked food, informal seating) and traditional accommodation (sarrayae, inns, open-air overnight beds near railway/bus/wagon stands, charges not exceeding Rs 300 per bed)",
+      "condition": "Non-corporate entities; overnight stay charges do not exceed Rs 300 per bed. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(iv)",
+      "source_page": 72,
+      "keywords": [
+        "dhaba",
+        "restaurant",
+        "hut",
+        "sarraye",
+        "inn",
+        "bed",
+        "overnight"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(v) Cat A",
+      "service": "Wedding / marriage / shadi halls, Category A (capacity 500 or above persons, located in posh area of a major city)",
+      "condition": "Fixed tax per function, only where the hall opts for the fixed-tax option and intimates the respective tax jurisdiction before charging fixed tax. Halls not availing the fixed-tax option charge the standard rate on total value of services. A hall on fixed tax shall not revert to standard rate without approval of the Management Committee.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(v)",
+      "source_page": 72,
+      "keywords": [
+        "wedding",
+        "marriage",
+        "shadi",
+        "hall",
+        "marquee",
+        "lawn"
+      ],
+      "rate_fixed_pkr": 50000,
+      "rate_basis": "fixed_pkr_per_function"
+    },
+    {
+      "item": "2(v) Cat B",
+      "service": "Wedding / marriage / shadi halls, Category B (capacity more than 300 but less than 500 persons, located in municipality)",
+      "condition": "Fixed tax per function, only where the hall opts for the fixed-tax option and intimates the respective tax jurisdiction before charging fixed tax. Halls not availing the fixed-tax option charge the standard rate on total value of services.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(v)",
+      "source_page": 72,
+      "keywords": [
+        "wedding",
+        "marriage",
+        "shadi",
+        "hall",
+        "marquee",
+        "lawn"
+      ],
+      "rate_fixed_pkr": 20000,
+      "rate_basis": "fixed_pkr_per_function"
+    },
+    {
+      "item": "2(v) Cat C",
+      "service": "Wedding / marriage / shadi halls, Category C (capacity less than 300 persons, located in suburb or roadside outside main city)",
+      "condition": "Fixed tax per function, only where the hall opts for the fixed-tax option and intimates the respective tax jurisdiction before charging fixed tax. Halls not availing the fixed-tax option charge the standard rate on total value of services.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(v)",
+      "source_page": 72,
+      "keywords": [
+        "wedding",
+        "marriage",
+        "shadi",
+        "hall",
+        "marquee",
+        "lawn"
+      ],
+      "rate_fixed_pkr": 10000,
+      "rate_basis": "fixed_pkr_per_function"
+    },
+    {
+      "item": "2(v)",
+      "service": "Wedding / marriage / shadi halls, marques or lawns not availing the fixed-tax option",
+      "condition": "Standard rate of tax on the total value of services, where the hall does not opt for the fixed per-function tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2, Clarification III",
+      "source_page": 73,
+      "keywords": [
+        "wedding",
+        "marriage",
+        "shadi",
+        "hall",
+        "marquee",
+        "lawn",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(vi)",
+      "service": "Caterers (stand-alone or otherwise), food provisioning / food servicing / food supply facilities, suppliers of prepared eatables and drinkables, pandals and shamianas",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(vi)",
+      "source_page": 72,
+      "keywords": [
+        "caterer",
+        "catering",
+        "food",
+        "pandal",
+        "shamiana",
+        "eatables"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "2(vii)",
+      "service": "Non-corporate hospitality businesses (hotels, guest houses, rest houses, lodges, restaurants and similar accommodation and food serving businesses)",
+      "condition": "Non-corporate sector hospitality businesses. No input tax adjustment. (The 6% digital-payment rate in the serial 2 digital-payment row applies where payment is received through card, mobile wallet, QR or online banking payment.)",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 2(vii)",
+      "source_page": 72,
+      "keywords": [
+        "hotel",
+        "guest",
+        "rest",
+        "lodge",
+        "restaurant",
+        "hospitality",
+        "accommodation"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "3",
+      "service": "Private sector health care centres (all health-related services: consultation fee, admission fee, hospitalisation charges bed/room, diagnostic and pathological services, medical procedures, surgical services, nursing care, physiotherapy, rehabilitation and any ancillary or allied medical services)",
+      "condition": "Private sector health care centres. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 3",
+      "source_page": 74,
+      "keywords": [
+        "health",
+        "hospital",
+        "clinic",
+        "medical",
+        "doctor",
+        "consultation",
+        "diagnostic",
+        "pathology",
+        "surgery",
+        "nursing",
+        "physiotherapy"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "4",
+      "service": "Beauty parlors, beauty clinics, health care centres, cosmetic or plastic surgery centres/clinics, hair transplant centres/clinics, health clubs, gyms (including yoga), physical fitness centres, massage centres, pedicure/manicure centres, swimming pools and similar establishments, including hair dressing, hair colouring/dying and barber services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 4",
+      "source_page": 74,
+      "keywords": [
+        "beauty",
+        "parlor",
+        "parlour",
+        "salon",
+        "gym",
+        "fitness",
+        "massage",
+        "swimming",
+        "pool",
+        "hair",
+        "barber",
+        "cosmetic",
+        "surgery",
+        "yoga"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "5",
+      "service": "Medium sized stand-alone or other launderers and dry cleaners, including carpet, sofa set or similar furniture cleaners/washers",
+      "condition": "Stand-alone / medium sized launderers and dry cleaners. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 5",
+      "source_page": 75,
+      "keywords": [
+        "laundry",
+        "dry",
+        "cleaner",
+        "wash",
+        "carpet",
+        "sofa"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "5",
+      "service": "Laundries and dry-cleaning or similar businesses operating under a chain-business system (with or without a brand name) or as part of a hotel or other accommodation business",
+      "condition": "Standard rate of tax applies to chain-system laundries/dry cleaners and those operating as part of hotel/accommodation businesses.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 5, proviso",
+      "source_page": 75,
+      "keywords": [
+        "laundry",
+        "dry",
+        "cleaner",
+        "chain",
+        "hotel",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "6(a)",
+      "service": "Services by non-corporate entities not registered with SECP acting on behalf of others: customs agents, shipping agents (incl. import/export cargo freight forwarders), stock brokers, share transfer agents, business support or business/asset management agents, tour operators, travel agents, recruiting/recruitment agents, labour or manpower supply services, insurance agents, commission agents, distribution agents incl. wholesale trade on commission, and similar commission-based business transaction work",
+      "condition": "Non-corporate entities not registered with SECP. Tax is payable to the Authority in all cases where clients/customers/buyers are located in the Province, regardless of where the person's business or office is. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6(a)",
+      "source_page": 75,
+      "keywords": [
+        "customs",
+        "agent",
+        "shipping",
+        "freight",
+        "forwarder",
+        "stock",
+        "broker",
+        "tour",
+        "travel",
+        "recruiting",
+        "manpower",
+        "labour",
+        "insurance",
+        "commission",
+        "distribution",
+        "wholesale"
+      ],
+      "rate_percent": 8,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "6(b)",
+      "service": "Business support services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6(b)",
+      "source_page": 75,
+      "keywords": [
+        "business",
+        "support",
+        "services"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "6(c)",
+      "service": "Customs Agent services",
+      "condition": "Fixed rate per Goods Declaration.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6(c)",
+      "source_page": 75,
+      "keywords": [
+        "customs",
+        "agent",
+        "goods",
+        "declaration"
+      ],
+      "rate_fixed_pkr": 3000,
+      "rate_basis": "fixed_pkr_per_goods_declaration"
+    },
+    {
+      "item": "6(d)(i)",
+      "service": "Travel agent services for arrangement of Umrah",
+      "condition": "Fixed rate for each person between age 13 and 60 years.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6(d)(i)",
+      "source_page": 75,
+      "keywords": [
+        "umrah",
+        "hajj",
+        "travel",
+        "agent",
+        "pilgrim"
+      ],
+      "rate_fixed_pkr": 5000,
+      "rate_basis": "fixed_pkr_per_person"
+    },
+    {
+      "item": "6(d)(ii)",
+      "service": "Travel agent services for arrangement of Hajj",
+      "condition": "Fixed rate for each person between age 13 and 60 years.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6(d)(ii)",
+      "source_page": 75,
+      "keywords": [
+        "hajj",
+        "umrah",
+        "travel",
+        "agent",
+        "pilgrim"
+      ],
+      "rate_fixed_pkr": 10000,
+      "rate_basis": "fixed_pkr_per_person"
+    },
+    {
+      "item": "6",
+      "service": "Services under serial 6 provided by corporate entities",
+      "condition": "All corporate entities providing services under this entry charge tax at the standard rate.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 6, Explanation-III",
+      "source_page": 76,
+      "keywords": [
+        "corporate",
+        "agent",
+        "broker",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "7(a)",
+      "service": "Advertisements on TV (incl. cable TV), radio, CCTV, newspapers, periodicals, magazines and similar publications, websites and internet, poles, bill boards, electronic bill boards, hoarding boards, signboards and similar media; lease/renting of space for displaying advertisements; other advertisement services incl. advertising agents",
+      "condition": "No input tax adjustment. Where space is rented/leased for advertisement by Government or public/parapublic sector authorities, the whole tax due is withheld/deducted and paid directly by that authority. Where advertisements are relayed/telecast/circulated in more than one province, tax is paid to the Authority on apportionment by population ratio of Khyber Pakhtunkhwa.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 7(a)",
+      "source_page": 76,
+      "keywords": [
+        "advertisement",
+        "advertising",
+        "tv",
+        "radio",
+        "billboard",
+        "hoarding",
+        "signboard",
+        "newspaper",
+        "magazine",
+        "website",
+        "internet"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "7(b)",
+      "service": "Advertisements on or through print media of all types and forms",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 7(b)",
+      "source_page": 76,
+      "keywords": [
+        "advertisement",
+        "advertising",
+        "print",
+        "newspaper",
+        "magazine"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "8",
+      "service": "Non-corporate entities in sale, purchase, rent or hire (other than rent-a-car): property dealers/agents/realtors; car and other automobile dealers (old or new); dealers of electrical/electronic equipment, appliances; dealers of plant and machinery incl. construction machinery and capital goods; dealers of other second-hand goods; renting services for plant, machinery incl. construction machinery and other equipment",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 8",
+      "source_page": 76,
+      "keywords": [
+        "property",
+        "dealer",
+        "realtor",
+        "car",
+        "automobile",
+        "equipment",
+        "machinery",
+        "second",
+        "hand",
+        "renting",
+        "plant"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "8",
+      "service": "Services under serial 8 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 8, Explanation",
+      "source_page": 76,
+      "keywords": [
+        "corporate",
+        "dealer",
+        "property",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "9(a)",
+      "service": "Non-corporate specialised workshops: auto-workshops; industrial/construction/earth-moving/heavy-duty machinery workshops; heavy/light electric, electrical or electronic machinery workshops (transformers, generators, turbines, motors, pumps, computer hardware etc.); aircraft/helicopter repair or maintenance; car washing incl. compounding/polishing and service stations; other workshops; bus station services",
+      "condition": "Non-corporate specialised workshops. No input tax adjustment. Sub-clause (vii) bus station services added by Gazette Notification 13 May 2026.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 9(a)",
+      "source_page": 77,
+      "keywords": [
+        "workshop",
+        "auto",
+        "repair",
+        "maintenance",
+        "machinery",
+        "aircraft",
+        "car",
+        "wash",
+        "bus",
+        "station"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "9(b)",
+      "service": "Stand-alone car wash (car wash station) services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 9(b)",
+      "source_page": 77,
+      "keywords": [
+        "car",
+        "wash",
+        "station"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "9(c)",
+      "service": "Authorised automobile dealers' workshops (whole range of workshop services including car wash)",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 9(c)",
+      "source_page": 77,
+      "keywords": [
+        "automobile",
+        "dealer",
+        "workshop",
+        "car",
+        "wash",
+        "authorised"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "9",
+      "service": "Services under serial 9 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 9, Explanation",
+      "source_page": 77,
+      "keywords": [
+        "corporate",
+        "workshop",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "10(a)-(f)",
+      "service": "Non-corporate specialised agencies: security agencies (incl. cash/precious articles transport security, tracking, security alarm); credit rating agencies; project/business project planning or preparation agencies; market research/survey agencies; private detective or intelligence agencies; other similar agencies",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 10(a)-(f)",
+      "source_page": 77,
+      "keywords": [
+        "security",
+        "agency",
+        "credit",
+        "rating",
+        "project",
+        "planning",
+        "market",
+        "research",
+        "survey",
+        "detective"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "10(g)",
+      "service": "Research and development services",
+      "condition": "No input tax adjustment. Clause (g) inserted by Gazette Notification 13 May 2026.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 10(g)",
+      "source_page": 78,
+      "keywords": [
+        "research",
+        "development",
+        "r&d"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "10",
+      "service": "Services under serial 10 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 10, Explanation",
+      "source_page": 78,
+      "keywords": [
+        "corporate",
+        "agency",
+        "security",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11(a)",
+      "service": "Construction services by construction contractors, architects, civil engineers, land/property surveyors, construction consultants, designing and supervision consultants, town/real estate/property promoters, developers or planners, interior decorators and allied professions (construction of structures, buildings, roads, bridges, underpasses, flyovers, civil works, electro-mechanical works, turn-key and EPC projects; allied works such as electrical, mechanical, gas fitting, plumbing, water boring, wood work, plastering, flooring, steel work, paint and finishing; landscaping and land development design)",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11(a)",
+      "source_page": 78,
+      "keywords": [
+        "construction",
+        "contractor",
+        "architect",
+        "engineer",
+        "surveyor",
+        "developer",
+        "planner",
+        "interior",
+        "decorator",
+        "building",
+        "road",
+        "bridge",
+        "epc",
+        "landscaping"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11(b)",
+      "service": "Government funded construction projects, including ADP/PSDP-funded projects and construction of hydropower projects",
+      "condition": "Government funded project means any construction, erection, installation, development, rehabilitation, expansion, improvement, repair or maintenance project wholly or partly financed, funded, sponsored or supported through public funds, including ADP/PSDP funds, grants, loans or other public financing, or budgetary allocations of any Federal/Provincial Ministry, Division, Department, Authority, corporation or other public sector entity. The 4% rate is NOT applicable on ADP funded projects approved or initiated before 1 July 2025 (Clarification (v)). No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11(b) (definition of Government funded project inserted by Finance Act 2026)",
+      "source_page": 78,
+      "keywords": [
+        "construction",
+        "government",
+        "adp",
+        "psdp",
+        "hydropower",
+        "funded",
+        "project"
+      ],
+      "rate_percent": 4,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11(c)",
+      "service": "Land development (specific fixed tax)",
+      "condition": "Rs 100 per square yard of the total (aggregate or gross) developed land, without any segregation, fragmentation, segmentation, splitting or slicing by factual or intended use. No input tax adjustment. Tax is not charged on areas allocated exclusively for schools, medical dispensaries, mosques, graveyards, parks, public toilets, corridors and stairs meant for common public use without commercial aspect (Clarification (iv)).",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11(c)",
+      "source_page": 79,
+      "keywords": [
+        "land",
+        "development",
+        "construction",
+        "square",
+        "yard"
+      ],
+      "rate_fixed_pkr": 100,
+      "rate_basis": "fixed_pkr_per_sq_yard"
+    },
+    {
+      "item": "11(d)",
+      "service": "Commercial construction of residential buildings, flats or apartments, commercial plazas, malls, towers or complexes",
+      "condition": "Rs 50 per square foot of the covered area. No input tax adjustment. Tax is not charged on areas allocated exclusively for schools, medical dispensaries, mosques, graveyards, parks, public toilets, corridors and stairs meant for common public use without commercial aspect (Clarification (iv)).",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11(d)",
+      "source_page": 79,
+      "keywords": [
+        "construction",
+        "commercial",
+        "residential",
+        "building",
+        "flat",
+        "apartment",
+        "plaza",
+        "mall",
+        "tower",
+        "square",
+        "feet"
+      ],
+      "rate_fixed_pkr": 50,
+      "rate_basis": "fixed_pkr_per_sq_ft"
+    },
+    {
+      "item": "11 Exemption (a)",
+      "service": "Construction work for development of industrial estates/zones, consular buildings, and construction works under international tenders based on and funded from foreign grants-in-aid agreements or arrangements",
+      "condition": "Full exemption from tax under serial 11. The exemption cannot be used to claim any refund, waiver, dispensation or relief of tax already deposited, paid or recovered on or before 30 June 2021.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11, Exemption (a)",
+      "source_page": 79,
+      "keywords": [
+        "construction",
+        "exempt",
+        "industrial",
+        "estate",
+        "consular",
+        "foreign",
+        "grant"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11 Exemption (b)",
+      "service": "Residential construction and allied works under the Prime Minister's Naya Pakistan Housing Scheme",
+      "condition": "Full exemption from tax under serial 11.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11, Exemption (b)",
+      "source_page": 79,
+      "keywords": [
+        "construction",
+        "exempt",
+        "housing",
+        "naya",
+        "pakistan",
+        "residential"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11 Exemption (c)",
+      "service": "Construction projects under the Government's Annual Development Programme (ADP) initiated, or completed, before 30 June 2021, or where payments (full or in part) were made on or before 30 June 2021 (ongoing projects with agreements/contracts signed before that date qualify regardless of payment schedule)",
+      "condition": "Full exemption from tax under serial 11. 'Initiated' means the date of actual signing of the agreements for Government sector construction projects. The exemption cannot be used to claim any refund, waiver, dispensation or relief of tax already deposited, paid or recovered on or before 30 June 2021.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11, Exemption (c)",
+      "source_page": 79,
+      "keywords": [
+        "construction",
+        "exempt",
+        "adp",
+        "development",
+        "programme"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11 Exemption (d)",
+      "service": "Construction work of Public Sector Development Programme (PSDP) projects, to the extent of the portion or portions undertaken and completed before 30 June 2021",
+      "condition": "Full exemption only for the portion(s) completed before 30 June 2021, regardless of approval or initiation dates. No exemption on any portion not completed before 30 June 2021.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11, Exemption (d)",
+      "source_page": 80,
+      "keywords": [
+        "construction",
+        "exempt",
+        "psdp",
+        "development",
+        "programme"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "11 Exemption (e)",
+      "service": "Construction services, including allied works, for low-cost housing projects and schemes of the Provincial Housing Authority of Khyber Pakhtunkhwa",
+      "condition": "Full exemption from tax under serial 11.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 11, Exemption (e)",
+      "source_page": 80,
+      "keywords": [
+        "construction",
+        "exempt",
+        "housing",
+        "low",
+        "cost",
+        "provincial",
+        "authority"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "12",
+      "service": "Digital or IT-based services in whatever form or manner: web design and development; mobile app development; server management; page-speed and UX/UI optimisation; PPC marketing, blogging; Google AdWords, Facebook/Instagram advertising; custom software development, assessment and road map development, software maintenance and support, supply/sale of software; online digital marketing (SEO); social media, content, affiliate, influencer, email and viral marketing; IT/digital cloud-based content streaming, live streaming, OTT platforms, on-demand streaming, cross-platform accessibility, VOD libraries and similar subscription-based services; IT infrastructure and network management; IT design and development for applications, networks and systems; licensing the right to use computer software and databases; online contents",
+      "condition": "No input tax adjustment. Clauses (k) to (o) (IT infrastructure/network management, IT design and development, software licensing, online contents) added by Gazette Notification 13 May 2026.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 12",
+      "source_page": 81,
+      "keywords": [
+        "digital",
+        "it",
+        "software",
+        "web",
+        "app",
+        "mobile",
+        "server",
+        "cloud",
+        "streaming",
+        "ott",
+        "seo",
+        "marketing",
+        "social",
+        "media",
+        "advertising",
+        "licensing",
+        "online",
+        "content"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "13",
+      "service": "Leases (including re-leasing by lessees) and licences (including sub-contracting or licence usage permissions by licence holders) granted, and fees and royalties received, for exploration and production (E&P) or mining of minerals, oil and gas",
+      "condition": "Rate applies to the leases, licences, fees and royalties received by Government Departments or, as the case may be, by the lessees or licensees. Tax on a fee or royalty received by a government department or authority is paid on receipt basis directly by that department or authority. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 13",
+      "source_page": 81,
+      "keywords": [
+        "mining",
+        "mineral",
+        "oil",
+        "gas",
+        "exploration",
+        "production",
+        "lease",
+        "licence",
+        "license",
+        "royalty",
+        "fee"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "13",
+      "service": "Services relating to works or projects in respect of exploration and production (E&P) or mining of minerals, oil and gas, including licensing, renting or re-renting, leasing or re-leasing, surveys, geo-map development, equipment mobility, product evaluation, product marketing and other related or allied services (other than the lease/licence fees and royalties in the 2% row)",
+      "condition": "Chargeable at the standard rate of tax per the Clarification to serial 13.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 13, Clarification",
+      "source_page": 81,
+      "keywords": [
+        "mining",
+        "mineral",
+        "oil",
+        "gas",
+        "exploration",
+        "production",
+        "survey",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "14",
+      "service": "Non-corporate airport services: passenger facilitation, car parking, cargo handling, cargo warehousing/storage, aviation support services, flight kitchen supplies, renting of special purpose machinery/equipment/vehicles, porterage, quarantine and fumigation/vaccination, janitorial services, aircraft cleansing, aircraft maintenance, jet or other fuel supply",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 14",
+      "source_page": 82,
+      "keywords": [
+        "airport",
+        "aviation",
+        "cargo",
+        "parking",
+        "flight",
+        "kitchen",
+        "aircraft",
+        "fuel"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "14",
+      "service": "Airport services under serial 14 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 14, Explanation",
+      "source_page": 82,
+      "keywords": [
+        "corporate",
+        "airport",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "15",
+      "service": "Non-corporate dry port services: operation of a dry port and services at or in respect of a dry port such as inward/outward transportation/movement of goods, cargo handling, cargo storage or warehousing, loading/unloading, booking or discharge of cargo, inspections, certification and similar cargo-related services",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 15",
+      "source_page": 82,
+      "keywords": [
+        "dry",
+        "port",
+        "cargo",
+        "warehouse",
+        "storage",
+        "loading",
+        "transport"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "15",
+      "service": "Dry port services under serial 15 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 15, Explanation",
+      "source_page": 82,
+      "keywords": [
+        "corporate",
+        "dry",
+        "port",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "16(a)",
+      "service": "Practitioners, professionals, consultants and advisers in any field or discipline: medical, dental or allied health (incl. para-medics and specialised technicians); human resource management/development incl. training; veterinary and allied sciences incl. pet care; law and allied fields; financial, accountancy, cost accountancy, audit, tax management or tax affairs; business planning, management, reforms, communication incl. hospitality administration; software or IT-based system development or management; similar services in other fields",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 16(a)",
+      "source_page": 82,
+      "keywords": [
+        "consultant",
+        "professional",
+        "adviser",
+        "advisor",
+        "medical",
+        "dental",
+        "veterinary",
+        "law",
+        "legal",
+        "financial",
+        "accountancy",
+        "audit",
+        "tax",
+        "business",
+        "training",
+        "hr",
+        "software"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "16(b)",
+      "service": "Practitioners, professionals, consultants or advisers of medical (including dental) professions or fields",
+      "condition": "No input tax adjustment. NOTE: clause (b) as printed also names legal professions or fields; clause (c) separately imposes a fixed Rs 500 per case on legal professionals at filing. See verification file, ambiguity note A2.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 16(b)",
+      "source_page": 82,
+      "keywords": [
+        "consultant",
+        "dental",
+        "doctor",
+        "medical",
+        "professional"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "16(c)",
+      "service": "Practitioners, professionals, consultants or advisers of the legal profession or field",
+      "condition": "Fixed sales tax deposited at the time of filing of each case, appeal or petition; proof of payment is attached with the Power of Attorney. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 16(c)",
+      "source_page": 82,
+      "keywords": [
+        "legal",
+        "lawyer",
+        "advocate",
+        "case",
+        "appeal",
+        "petition",
+        "court"
+      ],
+      "rate_fixed_pkr": 500,
+      "rate_basis": "fixed_pkr_per_case"
+    },
+    {
+      "item": "17",
+      "service": "Cinematographic production, photographic services, recording services and telecasting/broadcasting services: film making/production incl. drama production in serials or otherwise; telecasting or broadcasting services (other than TV cable operators); videotape and recording services, sound recording services, TV/radio production house services; photographic services; other similar, allied, ancillary or auxiliary services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 17",
+      "source_page": 83,
+      "keywords": [
+        "film",
+        "cinema",
+        "photography",
+        "photographic",
+        "recording",
+        "telecasting",
+        "broadcasting",
+        "tv",
+        "radio",
+        "production"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "18",
+      "service": "Event management services by non-corporate entities (planning, budgeting, scheduling, site selection, permits, transportation and parking coordination, speakers/entertainers, decor, event security, catering, picturing, video filming, musical enjoyment and any other allied or connected task)",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 18",
+      "source_page": 83,
+      "keywords": [
+        "event",
+        "management",
+        "planning",
+        "catering",
+        "decor",
+        "wedding"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "18",
+      "service": "Event management services under serial 18 provided by corporate entities",
+      "condition": "Services under this entry provided by corporate entities remain taxable at the standard rate of tax.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 18, Explanation",
+      "source_page": 83,
+      "keywords": [
+        "corporate",
+        "event",
+        "management",
+        "standard"
+      ],
+      "rate_percent": 15,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "19",
+      "service": "Non-corporate exhibition, convention or carnival services and allied services, including renting of purpose-specific property or space for such events",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 19",
+      "source_page": 83,
+      "keywords": [
+        "exhibition",
+        "convention",
+        "carnival",
+        "event",
+        "renting",
+        "space"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "20",
+      "service": "Cable TV operators other than those providing internet-based TV services, whether composite, multiple, bundled or otherwise",
+      "condition": "Internet-based TV services are chargeable under telecommunication services (serial 1, 19.5%), not here. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 20",
+      "source_page": 83,
+      "keywords": [
+        "cable",
+        "tv",
+        "operator",
+        "television"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "21",
+      "service": "Call centres (by whatever name called) engaged in mediating business, trade or sale/purchase transactions between sellers and buyers, whether located inside or outside the country",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 21",
+      "source_page": 83,
+      "keywords": [
+        "call",
+        "centre",
+        "center",
+        "mediating",
+        "business",
+        "trade"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "22",
+      "service": "Non-corporate storage and warehousing services, including public bonded warehouses, cold storages and yard services used for storage of empty or loaded containers on rental or charges basis, including cold storage services (including other forms of warehousing of agriculture produce), regardless of corporate or non-corporate status",
+      "condition": "Applies regardless of corporate or non-corporate status. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 22",
+      "source_page": 83,
+      "keywords": [
+        "storage",
+        "warehousing",
+        "warehouse",
+        "cold",
+        "container",
+        "yard",
+        "agriculture"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "23",
+      "service": "Container terminal services by non-corporate entities, including storage or warehousing of containers either imported or meant for export, including transshipment or transit",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 23",
+      "source_page": 83,
+      "keywords": [
+        "container",
+        "terminal",
+        "transshipment",
+        "transit",
+        "export",
+        "import",
+        "storage"
+      ],
+      "rate_percent": 10,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "24",
+      "service": "Facilities for intra and inter-provincial, including intra and intercity, travel or transportation (including carriage) of persons by road (passenger transportation)",
+      "condition": "No input tax adjustment. Clarification: for inter-provincial transportation of persons by road, the value for sales tax purposes is reduced by 50% where such services originate or terminate in the province.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 24",
+      "source_page": 84,
+      "keywords": [
+        "transport",
+        "passenger",
+        "road",
+        "travel",
+        "bus",
+        "intercity",
+        "inter-provincial",
+        "carriage"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "25",
+      "service": "Private laboratories, scientific laboratories, mechanical laboratories, chemical laboratories, electrical or electronics laboratories, pathological laboratories, forensic laboratories, medical diagnostic laboratories, including technical services relating to X-rays, CT scan, MR Imaging (MRI), ultrasound, echo and other such laboratories",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 25",
+      "source_page": 84,
+      "keywords": [
+        "laboratory",
+        "lab",
+        "diagnostic",
+        "pathology",
+        "x-ray",
+        "ct",
+        "scan",
+        "mri",
+        "ultrasound",
+        "forensic",
+        "medical"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "26",
+      "service": "Valuation or assessment services, including competency and eligibility testing services and services involving written tests with or without interviews for job or work recruitment or selection for any other purpose (valuation/assessment includes revaluation, reassessment or repetition thereof)",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 26",
+      "source_page": 84,
+      "keywords": [
+        "valuation",
+        "assessment",
+        "testing",
+        "recruitment",
+        "selection",
+        "exam",
+        "test"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "27(i)",
+      "service": "Pakistan Railways courier services in relation to speedy, fast, quick or urgent mail, parcel or cargo services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 27(i)",
+      "source_page": 84,
+      "keywords": [
+        "railway",
+        "courier",
+        "mail",
+        "parcel",
+        "cargo",
+        "pakistan"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "27(ii)",
+      "service": "Pakistan Railways services for inland carriage of goods against freight or carriage charges",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 27(ii)",
+      "source_page": 84,
+      "keywords": [
+        "railway",
+        "carriage",
+        "goods",
+        "freight",
+        "inland",
+        "pakistan"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "28",
+      "service": "Services by underwriters, including sponsorship services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 28",
+      "source_page": 84,
+      "keywords": [
+        "underwriter",
+        "sponsorship",
+        "insurance"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "29",
+      "service": "Services by indenters and similar intermediaries",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 29",
+      "source_page": 84,
+      "keywords": [
+        "indenter",
+        "intermediary"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "30",
+      "service": "Services by auctioneers",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 30",
+      "source_page": 84,
+      "keywords": [
+        "auctioneer",
+        "auction"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "31",
+      "service": "Non-corporate quality assurance, quality control, quality inspection (including pre-inspection), quality verification or certification, including verification or certification of quality or standards under the ISO regime",
+      "condition": "Non-corporate entities. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 31",
+      "source_page": 84,
+      "keywords": [
+        "quality",
+        "assurance",
+        "control",
+        "inspection",
+        "certification",
+        "iso",
+        "verification"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "32",
+      "service": "Rent-a-car or rent-a-cab services",
+      "condition": "Tax is payable regardless of the category of vehicle or logistics used. NOTE: unlike most Part II entries, the schedule text for this serial does NOT say 'without any input tax adjustment', so input tax adjustment is not disallowed by the schedule text for this serial. See verification file, note A1.",
+      "input_tax_adjustable": true,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 32",
+      "source_page": 85,
+      "keywords": [
+        "rent",
+        "car",
+        "cab",
+        "vehicle",
+        "rental"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "33",
+      "service": "Ride-hailing or ride-hail services like Uber, Careem, Biker and Lyft, regardless of the mode, manner or dynamics of the business system involved",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 33",
+      "source_page": 85,
+      "keywords": [
+        "ride",
+        "hailing",
+        "uber",
+        "careem",
+        "lyft",
+        "taxi",
+        "biker"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "34",
+      "service": "Online Market Place (OMP) including online platform or portal services, including online booking and reservation services by whatever name called (other than ride-hailing or ride-hail services)",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 34",
+      "source_page": 85,
+      "keywords": [
+        "online",
+        "marketplace",
+        "market",
+        "place",
+        "platform",
+        "portal",
+        "booking",
+        "reservation",
+        "omp"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "35",
+      "service": "Non-corporate services relating to installation, erection, commissioning or other permanent structure-affixed/linked/tied placement (whether full or in part) of any industrial, mechanical or electrical plant, machinery or equipment (excluding installation of domestic equipment for residential use)",
+      "condition": "Non-corporate entities. New, reconditioned, repaired, overhauled or old status of the equipment, and any related work or process, does not affect the levy. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 35",
+      "source_page": 85,
+      "keywords": [
+        "installation",
+        "erection",
+        "commissioning",
+        "plant",
+        "machinery",
+        "equipment",
+        "industrial",
+        "electrical",
+        "mechanical"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "36",
+      "service": "Apartment/flats maintenance fee or charges, including house management, real estate management services and rent collection",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 36",
+      "source_page": 85,
+      "keywords": [
+        "apartment",
+        "flat",
+        "maintenance",
+        "house",
+        "management",
+        "real",
+        "estate",
+        "rent",
+        "collection"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "37",
+      "service": "Parking, towing and valet services, provided either on a contractual basis or directly to customers",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2025-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025, Part II serial 37",
+      "source_page": 86,
+      "keywords": [
+        "parking",
+        "towing",
+        "valet",
+        "car"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "38",
+      "service": "Rental or leasing services involving own or leased property; real estate services involving own or leased property including rental or leasing services involving own or leased property; leasing or rental services concerning other goods; renting services in respect of meters installed to track consumption including electricity, gas and water",
+      "condition": "No input tax adjustment. NOTE: the description text in the printed schedule is repetitive/garbled (see verification file, note A3); the 3% rate is certain, the exact scope wording is as printed.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 38",
+      "source_page": 85,
+      "keywords": [
+        "rental",
+        "leasing",
+        "lease",
+        "rent",
+        "real",
+        "estate",
+        "property",
+        "meter",
+        "electricity",
+        "gas",
+        "water"
+      ],
+      "rate_percent": 3,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "39",
+      "service": "Transport services via pipeline",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 39",
+      "source_page": 85,
+      "keywords": [
+        "transport",
+        "pipeline",
+        "oil",
+        "gas"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "40",
+      "service": "Foreign exchange services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 40",
+      "source_page": 85,
+      "keywords": [
+        "foreign",
+        "exchange",
+        "currency",
+        "forex"
+      ],
+      "rate_percent": 3,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "41",
+      "service": "Motor vehicle insurance services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 41",
+      "source_page": 85,
+      "keywords": [
+        "motor",
+        "vehicle",
+        "insurance",
+        "car"
+      ],
+      "rate_percent": 3,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "42",
+      "service": "Licensing services for the right to use intellectual property and similar products",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 42",
+      "source_page": 85,
+      "keywords": [
+        "licensing",
+        "licence",
+        "license",
+        "intellectual",
+        "property",
+        "ip",
+        "royalty"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "43",
+      "service": "Publishing and reproduction services",
+      "condition": "No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-05-13",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Gazette Notification 13 May 2026, Part II serial 43",
+      "source_page": 86,
+      "keywords": [
+        "publishing",
+        "reproduction",
+        "book",
+        "print"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "44",
+      "service": "All projects, whether related to construction or otherwise, funded or budgeted through Annual Development Programme (ADP) schemes, approved after 1 July 2025",
+      "condition": "Applies to all ADP-funded/budgeted projects approved after 1 July 2025. Social welfare projects (poverty alleviation, women and child welfare, support for persons with disabilities, skill development and employment generation, food/ration/cash assistance to needy families, shelter homes for orphans, widows or the elderly) are exempt. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Finance Act 2026 (assented 1 July 2026), Part II serial 44",
+      "source_page": 86,
+      "keywords": [
+        "adp",
+        "development",
+        "programme",
+        "project",
+        "construction",
+        "funded",
+        "government"
+      ],
+      "rate_percent": 4,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "44",
+      "service": "ADP projects approved on or after 1 July 2021 but on or before 30 June 2025 (ongoing projects, including any subsequent revision, amendment, variation, escalation, supplementary work order, assignment of additional work or curtailment changing the contract value, cost or estimated cost)",
+      "condition": "2% applies to ongoing ADP projects approved on/after 1 July 2021 but on/before 30 June 2025. The 2% does NOT apply where an upward adjustment has been made in the applicable Market Rate System (MRS), Schedule of Rates (SOR), Composite Schedule of Rates (CSR) or any other Government notified rate forming the basis of the original work order, contract or agreement (in that case the applicable rate is not stated in the text, see verification file, note A4). NOTE: the 2% clarification text does not itself repeat 'without any input tax adjustment'; the flag is set false because the 2% is a variation of the same reduced-rate provision whose main 4% rate states no input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Finance Act 2026 (assented 1 July 2026), Part II serial 44, Clarification-I",
+      "source_page": 86,
+      "keywords": [
+        "adp",
+        "development",
+        "programme",
+        "project",
+        "construction",
+        "funded",
+        "government",
+        "ongoing"
+      ],
+      "rate_percent": 2,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "44",
+      "service": "Social welfare projects funded/budgeted through ADP schemes (specifically designed or intended for poverty alleviation, women and child welfare, support for persons with disabilities, skill development and employment generation, distribution of food, ration or cash assistance to needy families, and establishment or operation of shelter homes for orphans, widows or the elderly)",
+      "condition": "Exempted from the levy and application of any tax.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Finance Act 2026 (assented 1 July 2026), Part II serial 44, proviso",
+      "source_page": 86,
+      "keywords": [
+        "adp",
+        "social",
+        "welfare",
+        "poverty",
+        "women",
+        "child",
+        "disability",
+        "shelter",
+        "orphan",
+        "widow",
+        "elderly",
+        "exempt"
+      ],
+      "rate_percent": 0,
+      "rate_basis": "percent"
+    },
+    {
+      "item": "45",
+      "service": "Services provided or rendered by any person, whether resident or non-resident, through a digital, electronic or online platform, exchange, application or interface, which enables, facilitates, intermediates or executes the buying, selling, exchange, forecasting, transfer or trading of virtual assets, digital assets, financial instruments, commodities, securities, derivatives or any other tradable instruments between two or more persons, for a consideration in the form of fee, commission, spread, markup or any other charge (including access to trading platforms, order matching, trade execution, clearing/settlement facilitation, wallet or account interfaces, custodial or non-custodial holding interfaces and ancillary services)",
+      "condition": "Classification is determined by economic substance and function, irrespective of nomenclature or legal form. 'Virtual asset' and 'virtual asset services' have the same meaning as under the Virtual Assets Act, 2026 or as defined by the Management Committee. No input tax adjustment.",
+      "input_tax_adjustable": false,
+      "effective_from": "2026-07-01",
+      "source": "KP Sales Tax on Services Act 2022, Second Schedule, as substituted by Finance Act 2025 and amended by Finance Act 2026 (assented 1 July 2026), Part II serial 45",
+      "source_page": 86,
+      "keywords": [
+        "online",
+        "trading",
+        "platform",
+        "virtual",
+        "asset",
+        "digital",
+        "crypto",
+        "securities",
+        "derivatives",
+        "commodities",
+        "exchange",
+        "trading"
+      ],
+      "rate_percent": 5,
+      "rate_basis": "percent"
+    }
+  ]
+}
