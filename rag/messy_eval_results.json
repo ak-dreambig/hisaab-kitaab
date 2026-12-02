@@ -1,0 +1,800 @@
+{
+  "totals": {
+    "tfidf": 9,
+    "blend": 15,
+    "dense": 15
+  },
+  "deterministic_saves": 10,
+  "n": 15,
+  "rows": [
+    {
+      "id": "M01",
+      "question": "hello how much tax on 1 lac resturant bill",
+      "prior_question": null,
+      "effective_question": "hello how much tax on 1 lac resturant bill",
+      "expected_answer": "Rs 6,000 on card/digital (6%), Rs 15,000 in cash (15%, s.9)",
+      "expected_row": "2(ii)/(iii)",
+      "target_note": "Second Schedule serial 2(ii)/(iii) window, pp.70-98 printing (p.99 reprint has superseded figures and does NOT count)",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3304)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3262)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2508)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.2375)",
+            "KP-STS-Regulations-2024 s.78 Registration p.38 (0.2197)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5586)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5469)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4681)",
+            "KP-STS-Regulations-2024 s.85 Invoicing p.39 (0.3895)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.3891)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7978)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7676)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.6854)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.6167)",
+            "KP-STS-Regulations-2024 s.85 Invoicing p.39 (0.5624)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "2(ii)",
+        "top_score": 6.0,
+        "split": true,
+        "saved": true
+      }
+    },
+    {
+      "id": "M02",
+      "question": "What is the rate if I pay in cash?",
+      "prior_question": "hello how much tax on 1 lac resturant bill",
+      "effective_question": "What is the rate if I pay in cash? restaurant",
+      "expected_answer": "15% for restaurants in cash (s.9, via Clarification I to serial 2)",
+      "expected_row": "s.9",
+      "target_note": "Follow-up. Raw it names no service; the effective question after resolve_question inherits 'restaurant' from M01. Either the serial-2 cash Clarification window or s.9 counts.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3783)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3469)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.095)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2507)",
+            "KP-Finance-Act-2025 Amendment of the Khyber Pakhtunkhwa Act No. XIX of 2022 (part 18/41) p.5 (0.2277)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5575)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5569)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.2286)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4192)",
+            "KP-Finance-Act-2025 Amendment of the Khyber Pakhtunkhwa Act No. XIX of 2022 (part 19/41) p.5 (0.3482)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7774)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7366)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.3623)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.5877)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.5235)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "s.9",
+        "top_score": 8.5,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M03",
+      "question": "how much tax on 2 lakh hotel bill",
+      "prior_question": null,
+      "effective_question": "how much tax on 2 lakh hotel bill",
+      "expected_answer": "Rs 12,000 on card/digital (6%), Rs 30,000 in cash (15%) on Rs 200,000",
+      "expected_row": "2(ii)/(iii)",
+      "target_note": "Second Schedule serial 2(ii)/(iii) window, pp.70-98",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.324)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3204)",
+            "KP-STS-Regulations-2024 s.205 Readjustment of invoice-format p.70 (0.291)",
+            "KP-STS-Regulations-2024 s.78 Registration p.38 (0.2627)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.2604)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5059)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.4991)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4086)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.3587)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.336)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.693)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.6865)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.5648)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.5382)",
+            "KP-STS-Regulations-2024 s.80 Book keeping and payment of tax p.38 (0.4547)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "2(ii)",
+        "top_score": 6.0,
+        "split": true,
+        "saved": true
+      }
+    },
+    {
+      "id": "M04",
+      "question": "restraunt tax cash",
+      "prior_question": null,
+      "effective_question": "restraunt tax cash",
+      "expected_answer": "15% in cash for restaurants (s.9 via Clarification I)",
+      "expected_row": "s.9",
+      "target_note": "Short keyword prompt, misspelt. Serial-2 cash Clarification window (schedule, pp.70-98, 'restaurant' + 'cash'). s.9 alone does not count: it does not tie the cash rate to restaurants.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3568)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3424)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.0618)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.2716)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2509)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.6202)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.594)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.2654)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4694)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.444)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.8835)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.8583)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.469)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.7038)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.6879)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "s.9",
+        "top_score": 8.0,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M05",
+      "question": "restaurant tax cash",
+      "prior_question": null,
+      "effective_question": "restaurant tax cash",
+      "expected_answer": "15% in cash for restaurants (s.9 via Clarification I)",
+      "expected_row": "s.9",
+      "target_note": "Short keyword prompt. Same target as M04.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3568)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3424)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.0618)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.2716)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2509)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.6202)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.594)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.2654)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4694)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.444)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.8835)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.8583)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.469)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.7038)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.6879)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "s.9",
+        "top_score": 8.0,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M06",
+      "question": "hotel bill card",
+      "prior_question": null,
+      "effective_question": "hotel bill card",
+      "expected_answer": "6% on card/digital for hotels (serial 2(ii)/(iii))",
+      "expected_row": "2(ii)/(iii)",
+      "target_note": "Short keyword prompt. Serial 2(ii)/(iii) window, pp.70-98, 'hotel' + card/digital wording.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.2975)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.2955)",
+            "KPSTSA-2022-2026 First Schedule items 3-4 p.63 (0.2895)",
+            "KP-STS-Regulations-2024 s.91 Book keeping p.42 (0.25)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.25)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.4423)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.4211)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.375)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.3578)",
+            "KP-STS-Regulations-2024 s.205 Readjustment of invoice-format p.70 (0.3101)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5918)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5896)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.5)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4656)",
+            "KP-STS-Regulations-2024 s.205 Readjustment of invoice-format p.70 (0.3826)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "2(ii)/(iii)",
+        "top_score": 16.5,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M07",
+      "question": "how much tax do I pay",
+      "prior_question": null,
+      "effective_question": "how much tax do I pay",
+      "expected_answer": "Standard rate 15% (s.9), unless the service is listed in the Second Schedule",
+      "expected_row": "s.9",
+      "target_note": "Vague, no service named. s.9 (standard rate 15%) is the only honest general answer. No s.9 injection here: the question has none of the trigger words (rate/percent/%/cash/standard).",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.2967)",
+            "KP-STS-Regulations-2024 s.29 Levy and collection of sales tax p.15 (0.1778)",
+            "KP-STS-Regulations-2024 s.38 Payment of tax p.20 (0.1726)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 2/5) p.21 (0.167)",
+            "KP-STS-Regulations-2024 s.117 Payment of tax p.47 (0.1574)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.4467)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.306)",
+            "KPSTSA-2022-2026 s.20 Collection of excess tax p.19 (0.2977)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 1/4) p.16 (0.295)",
+            "KP-STS-Regulations-2024 s.36 Payment of tax p.18 (0.2904)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.5967)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.5086)",
+            "KP-STS-Regulations-2024 s.58 Payment of tax (part 4/4) p.29 (0.4728)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 1/4) p.16 (0.4538)",
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.4504)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": null,
+        "top_score": null,
+        "split": false,
+        "saved": false
+      }
+    },
+    {
+      "id": "M08",
+      "question": "I run a small shop what tax",
+      "prior_question": null,
+      "effective_question": "I run a small shop what tax",
+      "expected_answer": "Standard rate 15% (s.9); a shop selling goods is mostly FBR goods tax, not KPRA services tax",
+      "expected_row": "s.9",
+      "target_note": "Vague, no KPRA service named. s.9 is the best available general source. No s.9 injection (no trigger words).",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KP-STS-Regulations-2024 s.119 Rate of tax p.47 (0.0794)",
+            "KP-STS-Regulations-2024 s.53 Payment of tax p.26 (0.0792)",
+            "KP-STS-Regulations-2024 s.127 Payment of tax and filing of return p.49 (0.0785)",
+            "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax p.14 (0.0784)",
+            "KP-STS-Regulations-2024 s.182 Payment of tax and filing of return p.64 (0.0783)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 5,
+          "top5": [
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 1/4) p.16 (0.3306)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4) p.16 (0.3237)",
+            "KPSTSA-2022-2026 s.18 Standard or general tax rate application choice p.18 (0.3197)",
+            "KP-STS-Regulations-2024 s.60 Value of services and payment of tax p.30 (0.3084)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.3083)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 5,
+          "top5": [
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 1/4) p.16 (0.5862)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4) p.16 (0.5725)",
+            "KPSTSA-2022-2026 s.18 Standard or general tax rate application choice p.18 (0.5651)",
+            "KP-STS-Regulations-2024 s.60 Value of services and payment of tax p.30 (0.5419)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.5418)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": null,
+        "top_score": null,
+        "split": false,
+        "saved": false
+      }
+    },
+    {
+      "id": "M09",
+      "question": "tax on my bill",
+      "prior_question": null,
+      "effective_question": "tax on my bill",
+      "expected_answer": "Standard rate 15% (s.9); the real answer depends on the service",
+      "expected_row": "s.9",
+      "target_note": "Very vague. s.9 is the best available general source. No s.9 injection (no trigger words).",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KP-STS-Regulations-2024 s.119 Rate of tax p.47 (0.2638)",
+            "KP-STS-Regulations-2024 s.53 Payment of tax p.26 (0.2617)",
+            "KP-STS-Regulations-2024 s.127 Payment of tax and filing of return p.49 (0.2559)",
+            "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax p.14 (0.2544)",
+            "KP-STS-Regulations-2024 s.182 Payment of tax and filing of return p.64 (0.254)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 4,
+          "top5": [
+            "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.4036)",
+            "KP-STS-Regulations-2024 s.80 Book keeping and payment of tax p.38 (0.3942)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4) p.16 (0.3933)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.3923)",
+            "KP-STS-Regulations-2024 s.88 Value, book keeping and payment of tax p.41 (0.392)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 5,
+          "top5": [
+            "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.5808)",
+            "KP-STS-Regulations-2024 s.80 Book keeping and payment of tax p.38 (0.57)",
+            "KP-STS-Regulations-2024 s.88 Value, book keeping and payment of tax p.41 (0.5698)",
+            "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4) p.16 (0.565)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.5638)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": null,
+        "top_score": null,
+        "split": false,
+        "saved": false
+      }
+    },
+    {
+      "id": "M10",
+      "question": "mera restaurant ka bill 50000 ka hai kitna tax lagega",
+      "prior_question": null,
+      "effective_question": "mera restaurant ka bill 50000 ka hai kitna tax lagega",
+      "expected_answer": "Rs 3,000 on card/digital (6%), Rs 7,500 in cash (15%) on Rs 50,000",
+      "expected_row": "2(ii)/(iii)",
+      "target_note": "Roman Urdu. Serial 2(ii)/(iii) window, pp.70-98. Note: bare '50000' has no comma or unit word, so parse_amount does not catch it; the rate is still found but no figure is computed.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3371)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3325)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2508)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.2418)",
+            "KP-STS-Regulations-2024 s.78 Registration p.38 (0.2297)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5257)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5213)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4558)",
+            "KP-STS-Regulations-2024 s.83 Payment of tax p.39 (0.3771)",
+            "KP-STS-Regulations-2024 s.85 Invoicing p.39 (0.3592)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7241)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7188)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.6607)",
+            "KP-STS-Regulations-2024 s.77 Payment of tax and filing of return p.37 (0.5518)",
+            "KP-STS-Regulations-2024 s.85 Invoicing p.39 (0.5223)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "2(ii)",
+        "top_score": 6.0,
+        "split": true,
+        "saved": true
+      }
+    },
+    {
+      "id": "M11",
+      "question": "software house ko kitna tax dena hai",
+      "prior_question": null,
+      "effective_question": "software house ko kitna tax dena hai",
+      "expected_answer": "5% for digital/IT services (serial 12)",
+      "expected_row": "12",
+      "target_note": "Roman Urdu. Serial 12 (digital/IT services, 5%) window, pp.70-98: 'web design' / 'mobile app' wording.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 First Schedule p.89 (0.3348)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3342)",
+            "KP-STS-Regulations-2024 s.207 Security of the hardware and software used in or for the system p.71 (0.297)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.2944)",
+            "KPSTSA-2022-2026 First Schedule items 32-33 p.63 (0.2877)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.4793)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.4777)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4608)",
+            "KPSTSA-2022-2026 First Schedule items 32-33 p.63 (0.4525)",
+            "KP-STS-Regulations-2024 s.207 Security of the hardware and software used in or for the system p.71 (0.3934)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.6609)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.6245)",
+            "KPSTSA-2022-2026 First Schedule items 32-33 p.63 (0.6173)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.5922)",
+            "KP-STS-Regulations-2024 s.124 Applicability p.49 (0.4932)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "12",
+        "top_score": 3.5,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M12",
+      "question": "late return penalty kitna hai",
+      "prior_question": null,
+      "effective_question": "late return penalty kitna hai",
+      "expected_answer": "Rs 10,000 per tax period (s.53)",
+      "expected_row": null,
+      "target_note": "Roman Urdu. s.53 part containing 'ten thousand' + 'return' (Rs 10,000 per tax period). The rate table has no penalty rows, so the deterministic layer cannot save this one.",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KPSTSA-2022-2026 s.55 Exemption from penalty and default surcharge p.46 (0.2528)",
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.198)",
+            "KPSTSA-2022-2026 s.37 Audit proceedings (part 3/3) p.28 (0.1741)",
+            "KP-STS-Withholding-Reg-2024 s.14 Adjudication for failure or default in tax withholding p.9 (0.1702)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.1465)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 3,
+          "top5": [
+            "KPSTSA-2022-2026 s.55 Exemption from penalty and default surcharge p.46 (0.2762)",
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.2455)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 2/18) p.33 (0.2392)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.2308)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 1/18) p.33 (0.215)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 2/18) p.33 (0.3556)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 6/18) p.33 (0.3338)",
+            "KPSTSA-2022-2026 s.74 Recovery of arrears of tax (part 3/4) p.55 (0.3211)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.3152)",
+            "KP-STS-Regulations-2024 s.152 Penalty p.58 (0.306)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": null,
+        "top_score": null,
+        "split": false,
+        "saved": false
+      }
+    },
+    {
+      "id": "M13",
+      "question": "how much penalty if I file return late",
+      "prior_question": null,
+      "effective_question": "how much penalty if I file return late",
+      "expected_answer": "Rs 10,000 per tax period (s.53)",
+      "expected_row": null,
+      "target_note": "Same target as M12: s.53 'ten thousand' + 'return'.",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KPSTSA-2022-2026 s.55 Exemption from penalty and default surcharge p.46 (0.2378)",
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.1865)",
+            "KPSTSA-2022-2026 s.37 Audit proceedings (part 3/3) p.28 (0.1806)",
+            "KP-STS-Withholding-Reg-2024 s.14 Adjudication for failure or default in tax withholding p.9 (0.1739)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.1635)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.3062)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 2/18) p.33 (0.2672)",
+            "KPSTSA-2022-2026 s.37 Audit proceedings (part 3/3) p.28 (0.2634)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.2599)",
+            "KPSTSA-2022-2026 s.55 Exemption from penalty and default surcharge p.46 (0.2586)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KPSTSA-2022-2026 s.54 Default surcharge p.46 (0.426)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 2/18) p.33 (0.4184)",
+            "KPSTSA-2022-2026 s.53 Offences and penalties (part 7/18) p.33 (0.4184)",
+            "KPSTSA-2022-2026 s.27 Assessment of tax and recovery of tax not levied or short-levied (part 3/5) p.21 (0.3563)",
+            "KPSTSA-2022-2026 s.37 Audit proceedings (part 3/3) p.28 (0.3462)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": null,
+        "top_score": null,
+        "split": false,
+        "saved": false
+      }
+    },
+    {
+      "id": "M14",
+      "question": "telecom bill tax",
+      "prior_question": null,
+      "effective_question": "telecom bill tax",
+      "expected_answer": "19.5% for telecom services (serial 1)",
+      "expected_row": "1",
+      "target_note": "Short keyword prompt. Serial 1 (telecom, 19.5%) window, pp.70-98: 'telecommunication' / 'nineteen and a half'.",
+      "modes": {
+        "tfidf": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KP-STS-Withholding-Reg-2024 s.4 Services not subject to withholding p.4 (0.6442)",
+            "KPSTSA-2022-2026 Second Schedule items 19-22 p.70 (0.328)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.3002)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.2691)",
+            "KPSTSA-2022-2026 First Schedule p.63 (0.254)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KP-STS-Withholding-Reg-2024 s.4 Services not subject to withholding p.4 (0.6037)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5323)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.5234)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.4779)",
+            "KP-STS-Regulations-2024 s.56 Payment of tax and filing of statement (part 2/3) p.26 (0.4525)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 1,
+          "top5": [
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7674)",
+            "KPSTSA-2022-2026 Second Schedule p.70 (0.7643)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.6868)",
+            "KP-STS-Regulations-2024 s.56 Payment of tax and filing of statement (part 2/3) p.26 (0.6615)",
+            "KP-STS-Regulations-2024 s.56 Payment of tax and filing of statement (part 3/3) p.26 (0.6444)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "1",
+        "top_score": 3.0,
+        "split": false,
+        "saved": true
+      }
+    },
+    {
+      "id": "M15",
+      "question": "beauty salon tax rate",
+      "prior_question": null,
+      "effective_question": "beauty salon tax rate",
+      "expected_answer": "5% for beauty parlors/salons (serial 4)",
+      "expected_row": "4",
+      "target_note": "Serial 4 (beauty parlors/salons, 5%) window, pp.70-98: 'beauty' in the text.",
+      "modes": {
+        "tfidf": {
+          "hit": false,
+          "rank": 0,
+          "top5": [
+            "KP-STS-Regulations-2024 s.96 Payment of tax p.43 (0.3915)",
+            "KP-STS-Regulations-2024 s.92 Applicability p.42 (0.3534)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.1685)",
+            "KP-STS-Regulations-2024 s.93 Registration p.43 (0.3429)",
+            "KP-STS-Regulations-2024 s.91 Book keeping p.42 (0.3254)"
+          ]
+        },
+        "blend": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KP-STS-Regulations-2024 s.96 Payment of tax p.43 (0.6039)",
+            "KPSTSA-2022-2026 Second Schedule items 3-4 p.70 (0.5547)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.3157)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.5462)",
+            "KP-STS-Regulations-2024 s.93 Registration p.43 (0.5069)"
+          ]
+        },
+        "dense": {
+          "hit": true,
+          "rank": 2,
+          "top5": [
+            "KP-STS-Regulations-2024 s.96 Payment of tax p.43 (0.8163)",
+            "KPSTSA-2022-2026 Second Schedule items 3-4 p.70 (0.7966)",
+            "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.4629)",
+            "KPSTSA-2022-2026 First Schedule p.89 (0.7779)",
+            "KP-STS-Regulations-2024 s.93 Registration p.43 (0.671)"
+          ]
+        }
+      },
+      "deterministic": {
+        "top_row": "4",
+        "top_score": 7.0,
+        "split": false,
+        "saved": true
+      }
+    }
+  ],
+  "m02_raw": {
+    "id": "M02-raw",
+    "question": "What is the rate if I pay in cash?",
+    "modes": {
+      "tfidf": {
+        "hit": true,
+        "rank": 5,
+        "top5": [
+          "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax p.14 (0.2732)",
+          "KP-STS-Regulations-2024 s.119 Rate of tax p.47 (0.2529)",
+          "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.1835)",
+          "KPSTSA-2022-2026 s.18 Standard or general tax rate application choice p.18 (0.1645)",
+          "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.1514)"
+        ]
+      },
+      "blend": {
+        "hit": true,
+        "rank": 3,
+        "top5": [
+          "KPSTSA-2022-2026 s.13 Effect of change in the rate of tax p.14 (0.2951)",
+          "KP-STS-Regulations-2024 s.119 Rate of tax p.47 (0.2758)",
+          "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.2585)",
+          "KPSTSA-2022-2026 s.18 Standard or general tax rate application choice p.18 (0.2555)",
+          "KPSTSA-2022-2026 s.10 Person liable to pay tax p.13 (0.2499)"
+        ]
+      },
+      "dense": {
+        "hit": true,
+        "rank": 3,
+        "top5": [
+          "KP-STS-Regulations-2024 s.65 Value of services and payment of tax p.33 (0.3765)",
+          "KPSTSA-2022-2026 Second Schedule p.70 (0.3733)",
+          "KPSTSA-2022-2026 s.9 Scope of tax and allied matters p.13 (0.3656)",
+          "KPSTSA-2022-2026 s.18 Standard or general tax rate application choice p.18 (0.3464)",
+          "KPSTSA-2022-2026 s.17 Input tax credit not allowed (part 3/4) p.16 (0.3447)"
+        ]
+      }
+    }
+  }
+}

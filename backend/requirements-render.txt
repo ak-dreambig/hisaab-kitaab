@@ -6,7 +6,15 @@ scikit-learn>=1.9
 scipy>=1.18
 numpy>=2.5
 pymupdf>=1.28
-# NOTE: sentence-transformers is intentionally NOT installed here. It is
-# only used for the optional dense retrieval mode (lazy import inside
-# rag/retriever.py); the default TF-IDF mode never imports it, and the
-# torch install it pulls in is too heavy for a free-tier host.
+# ONNX Runtime for blend retrieval (MiniLM query encoding). The model
+# file is rag/onnx/model.onnx (int8, 23 MB) and the tokenizer is
+# rag/onnx/tokenizer.json. No torch, no sentence-transformers: those
+# need about 800 MB RAM and the free tier has 512 MB. ONNX Runtime
+# adds about 100 MB, so the whole backend sits around 300 MB.
+onnxruntime>=1.32
+tokenizers>=0.23
+# NOTE: sentence-transformers is intentionally NOT installed here.
+# Dense retrieval now uses the ONNX encoder (rag/onnx_embed.py), not
+# sentence-transformers; the torch install it pulls in is too heavy
+# for a free-tier host. sentence-transformers is only used offline to
+# build rag/embeddings.npz.

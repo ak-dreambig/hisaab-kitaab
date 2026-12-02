@@ -16,7 +16,7 @@ Expected: KPSTSA-2022-2026 s.30
 
 Top chunk: KPSTSA-2022-2026 First Schedule items 32-33 (p. 63, score 0.2952)
 
-Top 5: KPSTSA-2022-2026 First Schedule items 32-33; KPSTSA-2022-2026 Second Schedule; KPSTSA-2022-2026 First Schedule; KPSTSA-2022-2026 Second Schedule; KP-STS-Regulations-2024 s.125 Registration
+Top 5: KPSTSA-2022-2026 First Schedule items 32-33; KPSTSA-2022-2026 First Schedule; KPSTSA-2022-2026 Second Schedule; KPSTSA-2022-2026 Second Schedule; KP-STS-Regulations-2024 s.125 Registration
 
 ### Q02 [registration] - correct (top-5 recall: True)
 
@@ -56,7 +56,7 @@ Expected: KPSTSA-2022-2026 First Schedule
 
 Top chunk: KPSTSA-2022-2026 First Schedule (p. 89, score 0.1723)
 
-Top 5: KPSTSA-2022-2026 First Schedule; KP-STS-Regulations-2024 s.64 Registration; KPSTSA-2022-2026 First Schedule items 32-33; KPSTSA-2022-2026 Second Schedule; KP-STS-Regulations-2024 s.33 Invoicing and record keeping (part 4/4)
+Top 5: KPSTSA-2022-2026 First Schedule; KP-STS-Regulations-2024 s.64 Registration; KPSTSA-2022-2026 First Schedule items 32-33; KP-STS-Regulations-2024 s.33 Invoicing and record keeping (part 4/4); KP-STS-Regulations-2024 s.65 Value of services and payment of tax
 
 ### Q06 [rates] - correct (top-5 recall: True)
 
@@ -96,7 +96,7 @@ Expected: KPSTSA-2022-2026 Second Schedule
 
 Top chunk: KP-STS-Regulations-2024 s.96 Payment of tax (p. 43, score 0.3488)
 
-Top 5: KP-STS-Regulations-2024 s.96 Payment of tax; KP-STS-Regulations-2024 s.92 Applicability; KPSTSA-2022-2026 s.9 Scope of tax and allied matters; KP-STS-Regulations-2024 s.93 Registration; KPSTSA-2022-2026 Second Schedule
+Top 5: KP-STS-Regulations-2024 s.96 Payment of tax; KP-STS-Regulations-2024 s.92 Applicability; KPSTSA-2022-2026 s.9 Scope of tax and allied matters; KP-STS-Regulations-2024 s.93 Registration; KPSTSA-2022-2026 Second Schedule items 3-4
 
 ### Q10 [rates] - correct (top-5 recall: True)
 
@@ -104,7 +104,7 @@ Q: What is the rate for renting out my shop of 400 square feet?
 
 Expected: KPSTSA-2022-2026 Second Schedule
 
-Top chunk: KPSTSA-2022-2026 Second Schedule (p. 99, score 0.3796)
+Top chunk: KPSTSA-2022-2026 Second Schedule (p. 70, score 0.3708)
 
 Top 5: KPSTSA-2022-2026 Second Schedule; KPSTSA-2022-2026 Second Schedule; KPSTSA-2022-2026 First Schedule; KPSTSA-2022-2026 First Schedule items 32-33; KP-STS-Withholding-Reg-2024 s.9 Registration of withholding agents of different categories
 
@@ -224,9 +224,9 @@ Q: How do I appeal an assessment of Rs 3 million versus Rs 8 million, Collector 
 
 Expected: KPSTSA-2022-2026 s.66
 
-Top chunk: KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals) (p. 60, score 0.3889)
+Top chunk: KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals) (p. 60, score 0.4777)
 
-Top 5: KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals); KP-STS-Regulations-2024 s.174 Seal of the Collector (Appeals); KPSTSA-2022-2026 s.70 Disposal of appeals by the Appellate Tribunal; KP-STS-Regulations-2024 s.176 Appeal to the Appellate Tribunal; KPSTSA-2022-2026 s.69 Appeal to the Appellate Tribunal
+Top 5: KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals); KP-STS-Regulations-2024 s.174 Seal of the Collector (Appeals); KP-STS-Regulations-2024 s.176 Appeal to the Appellate Tribunal; KPSTSA-2022-2026 s.69 Appeal to the Appellate Tribunal; KPSTSA-2022-2026 s.70 Disposal of appeals by the Appellate Tribunal
 
 ### Q23 [appeals] - correct (top-5 recall: True)
 

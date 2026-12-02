@@ -10,15 +10,21 @@ deterministic rate table) behind the S7 contract:
   GET  /api/v1/conversations (+ POST, GET /{id}, PATCH /{id}, DELETE /{id})
   GET  /api/v1/health
 
-Streaming note: Groq's streaming chunk fields were NOT verified against
-Groq docs, and the Groq credential only reaches requests through the
-surrogate path in llm_groq.py. So the stream does NOT use Groq
-streaming: it runs the same non-streaming answer() as the REST path
-(in a thread, so the event loop stays free) and streams that answer to
-the client in word chunks. The answer, citations and deterministic
-figures are therefore identical on both paths. True token streaming
-is a future upgrade, not a correctness risk.
+Streaming note: the stream uses true Groq token streaming
+(llm_groq.answer_stream, via services.stream_llm_answer): tokens are
+forwarded to the client as they arrive from Groq, so words appear
+while the answer is being generated instead of all at once at the
+end. gpt-oss reasons before its first token, so there is still a
+pause at the "Drafting the answer..." stage before the first word.
+If Groq cannot stream, answer_stream falls back to an extractive
+answer yielded word by word, so the SSE flow is identical. The REST
+path still uses the non-streaming answer(), with the same
+deterministic figures on both paths.
 Sources are emitted BEFORE the first token, per the contract.
+Follow-up context: both paths resolve the question against the
+previous turn in the same conversation (services.resolve_question),
+so a follow-up naming only a payment mode ("in cash") inherits the
+service named before it ("restaurant").
 
 Run from this directory:
   ./run.sh
@@ -137,12 +143,32 @@ def health(request: Request):
     )
 
 
+def _prior_question(conversation_id):
+    """Previous user turn in the same conversation, or None.
+
+    Used only to resolve follow-ups that name a payment mode but no
+    service (see services.resolve_question). The store keeps
+    user/assistant messages in order, so the last user message is the
+    previous turn; a new conversation has none.
+    """
+    if not conversation_id:
+        return None
+    conv = store.get_conversation(conversation_id)
+    if not conv:
+        return None
+    for m in reversed(conv.get("messages", [])):
+        if m.get("role") == "user":
+            return m.get("content")
+    return None
+
+
 @app.post("/api/v1/ask", response_model=AskResponse)
 async def ask(req: AskRequest, request: Request):
     retriever = _retriever(request)
     result = await asyncio.to_thread(
         services.run_ask, retriever, req.question, req.k,
-        req.include_past, req.mode, req.filters)
+        req.include_past, req.mode, req.filters,
+        _prior_question(req.conversation_id))
     cid = store.save_turn(req.conversation_id, req.question, result)
     return AskResponse(conversation_id=cid, question=req.question, **result)
 
@@ -151,28 +177,47 @@ def _sse(data: dict) -> str:
     return f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-def _token_chunks(text: str, words_per_chunk: int = 10):
-    """Split a finished answer into word groups for the SSE token events."""
-    words = text.split(" ")
-    for i in range(0, len(words), words_per_chunk):
-        yield " ".join(words[i:i + words_per_chunk]) + (" " if i + words_per_chunk < len(words) else "")
-
-
 async def _ask_stream_events(req: AskRequest, request: Request):
     retriever = _retriever(request)
     try:
         yield _sse({"type": "status", "stage": "retrieving",
                     "detail": "Searching KPRA law..."})
-        search_q = req.question
+        # Resolve follow-up context first, so retrieval, the
+        # deterministic facts and the LLM all see the same effective
+        # question (e.g. "in cash" inherits "restaurant" from the
+        # previous turn). The stored history keeps the original.
+        effective_q = services.resolve_question(
+            req.question, _prior_question(req.conversation_id))
+        # Vague or greeting: short clarifying reply, no retrieval and
+        # no Groq call. Emitted as a normal done event (mode "clarify",
+        # no sources), so the frontend renders it as a regular answer.
+        vague = services.is_vague(effective_q)
+        if vague:
+            result = {
+                "answer": services.CLARIFY[vague],
+                "mode": "clarify",
+                "sources": [],
+                "calculations": [],
+                "rate_card": None,
+                "conflict": None,
+                "past_year": None,
+                "disclaimer": services.DISCLAIMER,
+            }
+            cid = store.save_turn(req.conversation_id, req.question, result)
+            yield _sse({"type": "done", "conversation_id": cid,
+                        "answer": result["answer"], "citations": [],
+                        "rate_card": None, "calculations": [],
+                        "sources": [], "mode": "clarify",
+                        "disclaimer": services.DISCLAIMER, "conflict": None})
+            return
+        search_q = effective_q
         if req.filters and req.filters.get("service_category"):
-            search_q = f"{req.question} {req.filters['service_category']}"
+            search_q = f"{effective_q} {req.filters['service_category']}"
+        # Live default is blend (see services.run_ask); an explicit
+        # mode from the request is respected.
         results, info = await asyncio.to_thread(
             retriever.search, search_q, k=req.k,
-            include_past=req.include_past, mode=req.mode)
-        sources = [services.source_out(c, i + 1) for i, c in enumerate(results)]
-        yield _sse({"type": "status", "stage": "found_sources",
-                    "detail": f"Found {len(sources)} source(s)."})
-        yield _sse({"type": "sources", "sources": sources})
+            include_past=req.include_past, mode=req.mode or "blend")
         if not results:
             result = {
                 "answer": ("No relevant chunks were found in the KPRA corpus for "
@@ -196,15 +241,51 @@ async def _ask_stream_events(req: AskRequest, request: Request):
         yield _sse({"type": "status", "stage": "generating",
                     "detail": "Drafting the answer..."})
         facts_text, calculations = await asyncio.to_thread(
-            services.build_deterministic_facts, req.question)
-        from llm_groq import answer as llm_answer
-        res = await asyncio.to_thread(llm_answer, req.question, results,
-                                      rate_fact=facts_text)
+            services.build_deterministic_facts, effective_q)
+        # Same Second Schedule window injection as services.run_ask,
+        # before the sources are emitted, so the source cards support
+        # the rate the answer cites.
+        row = None
+        for calc in calculations:
+            if calc.get("kind") == "tax" and calc.get("_row"):
+                row = calc["_row"]
+                break
+        if row is not None:
+            sched = retriever.schedule_chunk_for_row(row)
+            if sched is not None and all(c["id"] != sched["id"] for c in results):
+                cc = dict(sched)
+                cc["score"] = results[-1].get("score", 0) if results else 0
+                results = results[:req.k - 1] + [cc] if len(results) >= req.k else results + [cc]
+        sources = [services.source_out(c, i + 1) for i, c in enumerate(results)]
+        yield _sse({"type": "status", "stage": "found_sources",
+                    "detail": f"Found {len(sources)} source(s)."})
+        yield _sse({"type": "sources", "sources": sources})
+        # True token streaming: forward Groq tokens as they arrive,
+        # instead of waiting for the whole answer and dumping it.
+        answer_parts = []
+        mode = None
+        async for ev in services.stream_llm_answer(effective_q, results, facts_text):
+            if ev.get("type") == "token":
+                answer_parts.append(ev.get("text", ""))
+                yield _sse({"type": "token", "text": ev.get("text", "")})
+            elif ev.get("type") == "complete":
+                mode = ev.get("mode")
+            elif ev.get("type") == "error":
+                if not answer_parts:
+                    yield _sse({"type": "error", "code": "llm_failed",
+                                "message": str(ev.get("error", "LLM stream failed")),
+                                "retryable": True})
+                    return
+                # Tokens already delivered: end the stream as an error
+                # rather than splicing another model's words in.
+                yield _sse({"type": "error", "code": "llm_failed",
+                            "message": str(ev.get("error", "LLM stream failed")),
+                            "retryable": True})
+                return
+        res = {"answer": "".join(answer_parts),
+               "mode": mode or "groq:stream"}
         result = services.assemble_result(
             retriever, results, info, res, calculations)
-        for chunk in _token_chunks(result["answer"]):
-            yield _sse({"type": "token", "text": chunk})
-            await asyncio.sleep(0.01)
         cid = store.save_turn(req.conversation_id, req.question, result)
         yield _sse({
             "type": "done",

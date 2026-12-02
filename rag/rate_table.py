@@ -38,6 +38,8 @@ Rules coded here, with their sources:
 """
 import json, math, pathlib, re
 
+from query_norm import normalize_query, parse_amount
+
 BASE = pathlib.Path(__file__).parent
 TABLE = BASE / "rate_table.json"
 
@@ -89,11 +91,15 @@ def lookup(query, payment_mode=None, corporate=None):
     hotel rows, which is where the rate depends on them. Never invents
     a row: if nothing matches, the list is empty and the caller must
     fall back to retrieval, not to a guessed rate.
+
+    The question is normalised first (query_norm.normalize_query), so
+    a misspelt service name ("resturant") and a South Asian amount
+    ("1 lac") match the same rows as the formal wording.
     """
-    q = (query or "").lower()
+    q = normalize_query(query)
     qtokens = _tokens(q)
     if payment_mode:
-        qtokens |= _tokens(payment_mode)
+        qtokens |= _tokens(normalize_query(payment_mode))
     scored = []
     for r in load_table():
         kw = set(r.get("keywords", [])) - GENERIC
@@ -166,11 +172,67 @@ def compute_tax(amount_pkr, row):
     return round(amount_pkr * pct / 100.0, 2), f"{pct}% of Rs {amount_pkr:,.0f}"
 
 def find_amount(query):
-    """First Rs amount in the question, e.g. 'Rs 100,000' or '100000'."""
-    m = re.search(r"(?:rs\.?|pkr)\s*([\d,]+(?:\.\d+)?)", (query or ""), re.I)
-    if m:
-        return float(m.group(1).replace(",", ""))
-    return None
+    """First amount in the question, in rupees (float), or None.
+
+    Handles "Rs 100,000", "Rs 1.5 lac", "1 lac", "2.5 lakh",
+    "1 lac 50 thousand", "50 thousand", "1 crore", "Rs 3 million"
+    and bare grouped numbers such as "100,000". See query_norm.
+    """
+    return parse_amount(query)
+
+
+# Words that name how a bill was paid. Used to tell a payment-mode
+# question ("paid by card", "in cash") from a question that names no
+# payment mode at all, and to keep payment words out of the service
+# context a follow-up inherits from the previous turn.
+PAYMENT_WORDS = {"card", "cash", "wallet", "qr", "debit", "credit",
+                 "prepaid", "online", "digital"}
+
+
+def restaurant_payment_split(question, matches):
+    """Both payment outcomes for a restaurant/hotel bill question.
+
+    A restaurant bill has no single rate: Clarification I to serial 2
+    charges 6% when payment is received digitally and the standard
+    rate (15%, s.9) when payment is received in cash. So a question
+    that names a restaurant/hotel service but no payment mode must be
+    answered with both outcomes, not by guessing one. Returns
+    (digital_row, cash_row) when the top lookup match is a restaurant
+    row and the question names no payment mode; otherwise None. Both
+    rows come from the rate table; nothing is invented.
+    """
+    q = normalize_query(question)
+    if any(w in q for w in PAYMENT_WORDS):
+        return None
+    if not matches or matches[0][1] < 3:
+        return None
+    if matches[0][0]["item"] not in ("2(ii)", "2(ii)/(iii)"):
+        return None
+    digital = next((r for r in load_table() if r["item"] == "2(ii)/(iii)"), None)
+    cash = standard_row()
+    if digital is None or cash is None:
+        return None
+    return digital, cash
+
+
+def prior_service_context(prior_question):
+    """Service words a follow-up inherits from the previous turn.
+
+    Returns the service nouns the user actually named in the prior
+    question (e.g. "restaurant"), or "" when the prior turn named no
+    rate-table service. It intersects the prior question's tokens with
+    the prior turn's top rate row's keywords, so only the service the
+    user named is inherited, never the row's payment condition (a
+    digital-payment row must not make a cash follow-up look digital).
+    """
+    matches = lookup(prior_question)
+    if not matches or matches[0][1] < 3:
+        return ""
+    row = matches[0][0]
+    qtokens = _tokens(normalize_query(prior_question))
+    ctx = [kw for kw in row.get("keywords", [])
+           if kw in qtokens and kw not in PAYMENT_WORDS and kw not in GENERIC]
+    return " ".join(ctx)
 
 def withholding_rate(service_kind=None, supplier_status=None, recipient=None):
     """Withholding percentage under Withholding Regulation 2024.

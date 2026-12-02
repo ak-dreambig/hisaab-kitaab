@@ -18,9 +18,12 @@ A Groq run once answered Rs 9,000 for a late return while the correct
 s.53 serial 4 figure is Rs 10,000; the deterministic block is the
 authority, not the prose.
 """
+import asyncio
+import queue
 import re
 import sys
 import pathlib
+import threading
 
 RAG_DIR = pathlib.Path(__file__).resolve().parent.parent / "rag"
 sys.path.insert(0, str(RAG_DIR))
@@ -31,8 +34,10 @@ from rate_table import (  # noqa: E402
     lookup, compute_tax, find_amount, format_row,
     late_return_penalty, late_deposit_penalty,
     default_surcharge, withholding_rate, load_table,
+    restaurant_payment_split, prior_service_context, PAYMENT_WORDS,
 )
-from ask import RATE_WORDS, PENALTY_WORDS  # noqa: E402 — triggers only, logic stays in ask.py
+from query_norm import normalize_query, parse_amount  # noqa: E402
+from ask import RATE_WORDS, PENALTY_WORDS  # noqa: E402 - triggers only, logic stays in ask.py
 
 # Sources for the coded penalty / surcharge rules (see rate_table.py).
 S53_SERIAL4_REF = ("KP Sales Tax on Services Act 2022, s.53 serial 4, "
@@ -112,23 +117,52 @@ def build_deterministic_facts(question):
         matches = lookup(question)
         if matches and matches[0][1] >= 3:
             row = matches[0][0]
-            rate_fact = format_row(row)
-            card = _rate_card_from_row(row, find_amount(question))
-            if len(matches) > 1 and matches[1][1] >= matches[0][1] - 1.0:
-                rate_fact += ("\nAMBIGUOUS: a second table row also matches closely, "
-                              "present both and explain the difference:\n"
-                              + format_row(matches[1][0]))
-                card["ambiguous"] = _rate_card_from_row(
-                    matches[1][0], find_amount(question))
-                card["ambiguous"].pop("_rate_pct", None)
-                card["ambiguous"].pop("_rate_basis", None)
-                card["ambiguous"].pop("_row", None)
-            facts.append(rate_fact)
-            amount = find_amount(question)
-            if amount:
-                tax, note = compute_tax(amount, row)
-                card["formula"] = (f"Rs {amount:,.0f} x {note} = Rs {tax:,.2f}")
-            calculations.append(card)
+            split = restaurant_payment_split(question, matches)
+            if split is not None:
+                # Restaurant bill, no payment mode named: the rate depends
+                # on how the bill is paid, so compute both outcomes
+                # deterministically (6% by card, 15% standard rate in
+                # cash) instead of guessing one. The card row is the
+                # primary card; the cash outcome rides in "ambiguous",
+                # the same slot the close-second-match path uses.
+                digital_row, cash_row = split
+                amount = find_amount(question)
+                rate_fact = (
+                    format_row(digital_row)
+                    + "\nThe rate depends on how the bill is paid: 6% when "
+                    "paid digitally (card, wallet, QR, online banking), and "
+                    "the standard rate of 15% when paid in cash "
+                    "(Clarification I to serial 2).\n"
+                    + format_row(cash_row))
+                card = _rate_card_from_row(digital_row, amount)
+                cash_card = _rate_card_from_row(cash_row, amount)
+                cash_card.pop("_rate_pct", None)
+                cash_card.pop("_rate_basis", None)
+                cash_card.pop("_row", None)
+                card["ambiguous"] = cash_card
+                facts.append(rate_fact)
+                if amount:
+                    tax, note = compute_tax(amount, digital_row)
+                    card["formula"] = (f"Rs {amount:,.0f} x {note} = Rs {tax:,.2f}")
+                calculations.append(card)
+            else:
+                rate_fact = format_row(row)
+                card = _rate_card_from_row(row, find_amount(question))
+                if len(matches) > 1 and matches[1][1] >= matches[0][1] - 1.0:
+                    rate_fact += ("\nAMBIGUOUS: a second table row also matches closely, "
+                                  "present both and explain the difference:\n"
+                                  + format_row(matches[1][0]))
+                    card["ambiguous"] = _rate_card_from_row(
+                        matches[1][0], find_amount(question))
+                    card["ambiguous"].pop("_rate_pct", None)
+                    card["ambiguous"].pop("_rate_basis", None)
+                    card["ambiguous"].pop("_row", None)
+                facts.append(rate_fact)
+                amount = find_amount(question)
+                if amount:
+                    tax, note = compute_tax(amount, row)
+                    card["formula"] = (f"Rs {amount:,.0f} x {note} = Rs {tax:,.2f}")
+                calculations.append(card)
 
     if any(w in qlow for w in PENALTY_WORDS):
         m_days = re.search(r"(\d+)\s*days?\s*(late|after|past)", qlow)
@@ -192,7 +226,7 @@ def public_calculation(calc):
 # bracketed or bare occurrence of it (both the old DETERMINISTIC FACT label
 # and the newer VERIFIED FIGURE label) before the answer leaves the backend.
 # This also cleans answers stored before the prompt fix. The figure and its
-# citation are untouched — only the label is removed.
+# citation are untouched - only the label is removed.
 _FACT_MARKER_RE = re.compile(
     r"【[^】]*?(?:DETERMINISTIC FACT|VERIFIED FIGURE)[^】]*?】"
     r"|\[[^\]]*?(?:DETERMINISTIC FACT|VERIFIED FIGURE)[^\]]*?\]"
@@ -230,15 +264,166 @@ def assemble_result(retriever, results, info, llm_res, calculations):
     }
 
 
-def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None):
+def resolve_question(question, prior_question=None):
+    """Effective question for retrieval, lookup and the LLM.
+
+    Follow-up context: when the current question names a payment mode
+    ("in cash", "by card") but no service, and the previous turn named
+    one, inherit that service (e.g. "restaurant"), so the deterministic
+    lookup and the retrieval both see it. Otherwise the question is
+    returned unchanged. The original question is what gets stored in
+    the conversation history; this is only the resolved form used to
+    answer it.
+    """
+    q = question or ""
+    if not prior_question:
+        return q
+    qlow = q.lower()
+    if not any(w in qlow for w in PAYMENT_WORDS):
+        return q
+    cur = lookup(q)
+    if cur and cur[0][1] >= 3:
+        return q
+    ctx = prior_service_context(prior_question)
+    if not ctx:
+        return q
+    return f"{q} {ctx}"
+
+
+GREETINGS = {
+    "hello", "hi", "salam", "salaam", "aoa", "assalam", "assalamualaikum",
+    "assalam-o-alaikum", "hey", "good morning", "good afternoon",
+    "good evening", "adab", "salam alaikum",
+}
+# Service nouns the RAG can answer about (retriever SERVICE_NOUNS plus
+# rate-table keywords). A question naming one is never vague.
+SERVICE_NOUNS = {
+    "restaurant", "hotel", "telecom", "construction", "health", "hospital",
+    "beauty", "salon", "barber", "gym", "digital", "software", "advertisement",
+    "advertising", "courier", "rent", "car", "ride", "marketplace", "trading",
+    "laboratory", "lab", "doctor", "lawyer", "wedding", "marriage", "catering",
+    "transport", "travel", "agent", "insurance", "bank", "banking", "security",
+    "architect", "engineer", "consultant", "call", "franchise", "event",
+    "cinema", "parking", "valuation", "saloon", "parlour", "parlor",
+    "shop", "freelancer", "school", "clinic", "pharmacy", "petrol",
+}
+TOPIC_WORDS = {
+    "rate", "rates", "penalty", "penalties", "return", "deadline", "deadlines",
+    "registration", "register", "refund", "withholding", "withhold", "exempt",
+    "exemption", "invoice", "surcharge", "appeal", "audit", "threshold",
+    "payment", "pay", "file", "filing", "due", "adjustment", "input",
+}
+QUESTION_WORDS = {
+    "how", "what", "when", "where", "why", "which", "who", "whose",
+    "kitna", "kitne", "kitni", "kab", "kya", "kis", "kaise", "konsa",
+}
+
+
+def _tokens(q):
+    return set(re.findall(r"[a-z]{2,}", q.lower()))
+
+
+def is_vague(question):
+    """None when the question is answerable; otherwise 'greeting',
+    'empty' or 'vague'. Deterministic, no Groq call and no retrieval,
+    so a one-word question gets a short clarifying reply instead of a
+    dump of source excerpts. Runs on the resolved question, so a
+    follow-up that inherited a service from the prior turn is never
+    flagged."""
+    q = normalize_query(question or "")
+    q = re.sub(r"[^\w\s]", " ", q.lower())
+    q = re.sub(r"\s+", " ", q).strip()
+    if not q:
+        return "empty"
+    if q in GREETINGS:
+        return "greeting"
+    toks = _tokens(q)
+    greet_toks = set()
+    for g in GREETINGS:
+        greet_toks |= set(re.findall(r"[a-z]{2,}", g))
+    if toks and toks <= greet_toks:
+        return "greeting"
+    if len(toks) <= 2 and not (toks & SERVICE_NOUNS) and parse_amount(q) is None:
+        return "vague"  # "tax", "rates", "tax rates"
+    if not (toks & SERVICE_NOUNS) and not (toks & TOPIC_WORDS):
+        return "vague"  # no service and no topic, e.g. "tax on my bill"
+    if "about" in toks and not (toks & SERVICE_NOUNS) and not (toks & QUESTION_WORDS):
+        return "vague"  # "tell me about tax": a topic, not a question
+    return None
+
+
+CLARIFY = {
+    "greeting": "Hello! I can help with KPRA sales tax on services: rates, deadlines, penalties and registration. What would you like to know?",
+    "vague": "Happy to help. Which service is this about, and what do you want to know: the rate, a deadline, or something else?",
+    "empty": "Could you tell me a bit more? For example, which service, and what you want to know, like the tax rate on a restaurant bill.",
+}
+
+
+async def stream_llm_answer(question, results, facts_text):
+    """Async generator forwarding Groq tokens as they arrive.
+
+    answer_stream() in llm_groq does blocking network reads, so it
+    runs in a worker thread and pushes its events into a queue; this
+    generator drains the queue without blocking the event loop. It
+    yields the same dict events answer_stream yields: {"type":
+    "token", "text": ...} per token, then {"type": "complete",
+    "mode": ...} once, or {"type": "error", "error": ...} if the
+    stream fails after tokens started. The caller assembles the full
+    text from the token events.
+    """
+    from llm_groq import answer_stream
+
+    q = queue.Queue()
+
+    def _worker():
+        try:
+            for ev in answer_stream(question, results, rate_fact=facts_text):
+                q.put(ev)
+        except Exception as e:  # noqa: BLE001 - worker must not die silently
+            q.put({"type": "error", "error": f"{type(e).__name__}: {e}"})
+        finally:
+            q.put(None)
+
+    threading.Thread(target=_worker, daemon=True).start()
+    loop = asyncio.get_running_loop()
+    while True:
+        ev = await loop.run_in_executor(None, q.get)
+        if ev is None:
+            return
+        yield ev
+
+
+def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None, prior_question=None):
     """Full RAG turn: retrieve -> deterministic facts -> LLM -> result dict.
 
-    Blocking (Groq + TF-IDF); the app runs it in a thread. Returns a
-    dict matching AskResponse, minus conversation_id.
+    Blocking (Groq + retrieval); the app runs it in a thread. Returns a
+    dict matching AskResponse, minus conversation_id. prior_question is
+    the previous user turn in the same conversation, used only to
+    resolve follow-ups that name a payment mode but no service (see
+    resolve_question); the stored history keeps the original question.
+    Live default retrieval is blend (TF-IDF + ONNX dense, 50/50): on
+    messy real-user prompts blend scores 15/15 against TF-IDF 9/15.
+    A vague question or a greeting returns a short clarifying reply
+    (mode "clarify", no sources) without retrieval or a Groq call.
     """
-    search_q = question
+    effective_q = resolve_question(question, prior_question)
+    vague = is_vague(effective_q)
+    if vague:
+        return {
+            "answer": CLARIFY[vague],
+            "mode": "clarify",
+            "sources": [],
+            "calculations": [],
+            "rate_card": None,
+            "conflict": None,
+            "past_year": None,
+            "disclaimer": DISCLAIMER,
+        }
+    if mode is None:
+        mode = "blend"
+    search_q = effective_q
     if filters and filters.get("service_category"):
-        search_q = f"{question} {filters['service_category']}"
+        search_q = f"{effective_q} {filters['service_category']}"
     results, info = retriever.search(search_q, k=k, include_past=include_past,
                                      mode=mode)
     if not results:
@@ -254,7 +439,7 @@ def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None
             "past_year": info.get("past_year"),
             "disclaimer": DISCLAIMER,
         }
-    facts_text, calculations = build_deterministic_facts(question)
+    facts_text, calculations = build_deterministic_facts(effective_q)
     # If a rate row drove the answer, make sure the Second Schedule window
     # it cites is among the sources, or the source cards will not support
     # the answer (TF-IDF alone does not surface schedule windows for
@@ -271,7 +456,7 @@ def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None
             cc = dict(sched)
             cc["score"] = results[-1].get("score", 0) if results else 0
             results = results[:k - 1] + [cc] if len(results) >= k else results + [cc]
-    res = llm_answer(question, results, rate_fact=facts_text)
+    res = llm_answer(effective_q, results, rate_fact=facts_text)
     return assemble_result(retriever, results, info, res, calculations)
 
 

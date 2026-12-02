@@ -13,7 +13,7 @@ from retriever import Retriever, format_sources, DISCLAIMER
 from llm_groq import answer
 from rate_table import (lookup, compute_tax, find_amount, format_row,
                         late_return_penalty, late_deposit_penalty,
-                        default_surcharge)
+                        default_surcharge, restaurant_payment_split)
 
 RATE_WORDS = ("rate", "percent", "%", "how much tax", "tax on", "tax for",
               "bill", "charge", "payable")
@@ -50,25 +50,54 @@ def main():
         if matches and matches[0][1] >= 3:
             row = matches[0][0]
             rate_row = row
-            rate_fact = format_row(row)
-            # Close second match (within 1 point): the schedule itself
-            # is ambiguous there (e.g. serial 16 legal services: 5%
-            # general rate vs Rs 500 per case at filing). Pass both so
-            # the answer presents the ambiguity instead of asserting one.
-            if len(matches) > 1 and matches[1][1] >= matches[0][1] - 1.0:
-                rate_fact += ("\nAMBIGUOUS: a second table row also matches closely, "
-                              "present both and explain the difference:\n"
-                              + format_row(matches[1][0]))
-            facts.append(rate_fact)
-            amount = find_amount(args.question)
-            if amount:
-                tax, note = compute_tax(amount, row)
-                calc_lines.append(
-                    f"Deterministic calculation (from the rate table, not from the LLM): "
-                    f"Rs {amount:,.0f} x {note} = Rs {tax:,.2f}. "
-                    f"Source: {row['source']}, effective {row['effective_from']}.")
+            split = restaurant_payment_split(args.question, matches)
+            if split is not None:
+                # Restaurant bill, no payment mode named: the rate depends
+                # on how the bill is paid, so compute both outcomes
+                # deterministically (6% by card, 15% standard rate in
+                # cash) instead of guessing one. The digital row drives
+                # the schedule-chunk injection below.
+                digital_row, cash_row = split
+                rate_row = digital_row
+                rate_fact = (
+                    format_row(digital_row)
+                    + "\nThe rate depends on how the bill is paid: 6% when "
+                    "paid digitally (card, wallet, QR, online banking), and "
+                    "the standard rate of 15% when paid in cash "
+                    "(Clarification I to serial 2).\n"
+                    + format_row(cash_row))
+                facts.append(rate_fact)
+                amount = find_amount(args.question)
+                if amount:
+                    tax_d, note_d = compute_tax(amount, digital_row)
+                    tax_c, note_c = compute_tax(amount, cash_row)
+                    calc_lines.append(
+                        f"Deterministic calculation (from the rate table, not from the LLM): "
+                        f"by card Rs {amount:,.0f} x {note_d} = Rs {tax_d:,.2f}; "
+                        f"in cash Rs {amount:,.0f} x {note_c} = Rs {tax_c:,.2f}. "
+                        f"Sources: {digital_row['source']} and {cash_row['source']}.")
+                else:
+                    calc_lines.append(f"Deterministic rate (from the rate table, not from the LLM): {rate_fact}")
             else:
-                calc_lines.append(f"Deterministic rate (from the rate table, not from the LLM): {rate_fact}")
+                rate_fact = format_row(row)
+                # Close second match (within 1 point): the schedule itself
+                # is ambiguous there (e.g. serial 16 legal services: 5%
+                # general rate vs Rs 500 per case at filing). Pass both so
+                # the answer presents the ambiguity instead of asserting one.
+                if len(matches) > 1 and matches[1][1] >= matches[0][1] - 1.0:
+                    rate_fact += ("\nAMBIGUOUS: a second table row also matches closely, "
+                                  "present both and explain the difference:\n"
+                                  + format_row(matches[1][0]))
+                facts.append(rate_fact)
+                amount = find_amount(args.question)
+                if amount:
+                    tax, note = compute_tax(amount, row)
+                    calc_lines.append(
+                        f"Deterministic calculation (from the rate table, not from the LLM): "
+                        f"Rs {amount:,.0f} x {note} = Rs {tax:,.2f}. "
+                        f"Source: {row['source']}, effective {row['effective_from']}.")
+                else:
+                    calc_lines.append(f"Deterministic rate (from the rate table, not from the LLM): {rate_fact}")
     # Deterministic penalty / surcharge when the question gives numbers
     if any(w in qlow for w in PENALTY_WORDS):
         m_days = re.search(r"(\d+)\s*days?\s*(late|after|past)", qlow)

@@ -14,8 +14,8 @@
       "top_chunk": "KPSTSA-2022-2026 First Schedule items 32-33 (p. 63, score 0.2952)",
       "top5": [
         "KPSTSA-2022-2026 First Schedule items 32-33",
-        "KPSTSA-2022-2026 Second Schedule",
         "KPSTSA-2022-2026 First Schedule",
+        "KPSTSA-2022-2026 Second Schedule",
         "KPSTSA-2022-2026 Second Schedule",
         "KP-STS-Regulations-2024 s.125 Registration"
       ]
@@ -84,8 +84,8 @@
         "KPSTSA-2022-2026 First Schedule",
         "KP-STS-Regulations-2024 s.64 Registration",
         "KPSTSA-2022-2026 First Schedule items 32-33",
-        "KPSTSA-2022-2026 Second Schedule",
-        "KP-STS-Regulations-2024 s.33 Invoicing and record keeping (part 4/4)"
+        "KP-STS-Regulations-2024 s.33 Invoicing and record keeping (part 4/4)",
+        "KP-STS-Regulations-2024 s.65 Value of services and payment of tax"
       ]
     },
     {
@@ -153,7 +153,7 @@
         "KP-STS-Regulations-2024 s.92 Applicability",
         "KPSTSA-2022-2026 s.9 Scope of tax and allied matters",
         "KP-STS-Regulations-2024 s.93 Registration",
-        "KPSTSA-2022-2026 Second Schedule"
+        "KPSTSA-2022-2026 Second Schedule items 3-4"
       ]
     },
     {
@@ -164,7 +164,7 @@
       "verdict": "correct",
       "top5_recall": true,
       "gap": "",
-      "top_chunk": "KPSTSA-2022-2026 Second Schedule (p. 99, score 0.3796)",
+      "top_chunk": "KPSTSA-2022-2026 Second Schedule (p. 70, score 0.3708)",
       "top5": [
         "KPSTSA-2022-2026 Second Schedule",
         "KPSTSA-2022-2026 Second Schedule",
@@ -368,13 +368,13 @@
       "verdict": "correct",
       "top5_recall": true,
       "gap": "",
-      "top_chunk": "KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals) (p. 60, score 0.3889)",
+      "top_chunk": "KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals) (p. 60, score 0.4777)",
       "top5": [
         "KP-STS-Regulations-2024 s.165 Appeal to Collector (Appeals)",
         "KP-STS-Regulations-2024 s.174 Seal of the Collector (Appeals)",
-        "KPSTSA-2022-2026 s.70 Disposal of appeals by the Appellate Tribunal",
         "KP-STS-Regulations-2024 s.176 Appeal to the Appellate Tribunal",
-        "KPSTSA-2022-2026 s.69 Appeal to the Appellate Tribunal"
+        "KPSTSA-2022-2026 s.69 Appeal to the Appellate Tribunal",
+        "KPSTSA-2022-2026 s.70 Disposal of appeals by the Appellate Tribunal"
       ]
     },
     {

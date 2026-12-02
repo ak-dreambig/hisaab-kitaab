@@ -7,6 +7,9 @@ No API key needed. No LLM needed for retrieval.
 import json, pathlib, pickle, re
 import numpy as np
 
+from query_norm import normalize_query
+from onnx_embed import get_onnx_encoder
+
 BASE = pathlib.Path(__file__).parent
 CHUNKS = BASE / "chunks.jsonl"
 TFIDF_PKL = BASE / "tfidf_vectorizer.pkl"
@@ -61,13 +64,17 @@ EXPAND = {
 
 _ST_MODEL = None
 
-def _get_st_model():
-    """Cached all-MiniLM-L6-v2 loader (loading weights per query is slow)."""
-    global _ST_MODEL
-    if _ST_MODEL is None:
-        from sentence_transformers import SentenceTransformer
-        _ST_MODEL = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-    return _ST_MODEL
+
+def _get_onnx_query_vector(query):
+    """Query vector from the ONNX MiniLM encoder (rag/onnx/model.onnx),
+    or None when the encoder cannot load or encode. The ONNX path is
+    the only dense path: sentence-transformers needs torch (about
+    800 MB RAM) and cannot run on the Render free tier, so it is not
+    used here at all."""
+    encoder = get_onnx_encoder()
+    if encoder is None:
+        return None
+    return encoder.encode(query)[0]
 
 def load_chunks():
     return [json.loads(l) for l in open(CHUNKS, encoding="utf-8")]
@@ -113,12 +120,20 @@ class Retriever:
 
     def search(self, query, k=5, include_past=None, mode=None):
         """mode: 'tfidf' (sparse only), 'dense' (embeddings only),
-        'blend' (50/50). Default is TF-IDF only: on the 25 eval questions
-        TF-IDF scored 25/25, blend 24/25, dense 21/25 (dense pulls in
-        Regulations s.38/s.182 for place-of-supply and deposit questions).
-        Embeddings stay available via mode='blend' for paraphrased queries
-        where exact terms do not match."""
+        'blend' (50/50). Default is TF-IDF only: on the 25 formal eval
+        questions TF-IDF scored 25/25, blend 24/25, dense 21/25. On
+        messy real-user prompts the order reverses (blend 15/15,
+        TF-IDF 9/15, dense 15/15), so the live backend defaults to
+        blend (see services.run_ask); the CLI keeps TF-IDF here. The
+        dense vector comes from the ONNX MiniLM encoder, never from
+        sentence-transformers, so blend works on the Render free tier.
+        If ONNX encoding fails, the search falls back to TF-IDF only
+        and logs the failure; it never raises for a bad encoder."""
         from sklearn.metrics.pairwise import cosine_similarity
+        # Normalise first (misspellings fixed, "1 lac" expanded to its
+        # rupee value), so a colloquial question matches the same
+        # chunks as the formal wording. Years are unaffected.
+        query = normalize_query(query)
         year = self._past_year(query)
         if include_past is None:
             include_past = year is not None
@@ -130,18 +145,21 @@ class Retriever:
         q = self.vec.transform([qtext])
         qlow_expanded = qtext.lower()
         scores = cosine_similarity(q, self.mat)[0]
-        # dense re-rank if embeddings exist: 50/50 blend (default), or
-        # dense-only when mode='dense'. Model is cached across calls.
+        # Dense re-rank if embeddings exist: 50/50 blend, or dense-only
+        # when mode='dense'. The query vector comes from the ONNX
+        # encoder; on any failure the search falls back to TF-IDF only.
         if mode is None:
             mode = "tfidf"
         if mode in ("blend", "dense") and self.emb is not None:
             try:
-                model = _get_st_model()
-                qv = model.encode([query], normalize_embeddings=True)[0]
+                qv = _get_onnx_query_vector(query)
+            except Exception as e:  # noqa: BLE001 - encoder failure is not fatal
+                print(f"ONNX query encoding failed ({type(e).__name__}: {e}), "
+                      "using TF-IDF only.")
+                qv = None
+            if qv is not None:
                 dense = self.emb @ qv
                 scores = dense if mode == "dense" else 0.5 * scores + 0.5 * dense
-            except Exception:
-                pass
         # Title overlap uses the EXPANDED query: "export" expands to
         # "First Schedule exempt", so First Schedule chunks get the boost.
         qtokens = set(re.findall(r'[a-z]{3,}', qlow_expanded))
