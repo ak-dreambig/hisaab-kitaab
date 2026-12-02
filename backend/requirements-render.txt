@@ -18,3 +18,5 @@ tokenizers>=0.23
 # sentence-transformers; the torch install it pulls in is too heavy
 # for a free-tier host. sentence-transformers is only used offline to
 # build rag/embeddings.npz.
+# Deploy note: blend retrieval needs rag/onnx/model.onnx present in
+# the repo; if it is missing, the retriever falls back to TF-IDF.
