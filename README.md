@@ -44,7 +44,7 @@ Watch the trailer: [docs/trailer.mp4](docs/trailer.mp4)
 
 ## Architecture
 
-![Architecture diagram](docs/architecture.png)
+![Architecture diagram](docs/architecture.png?v=2)
 
 The frontend is a static React app. The backend is a FastAPI server that runs the RAG pipeline and serves the API. The two are deployed separately: frontend on Vercel, backend on Render. The frontend talks to the backend through `VITE_API_URL`.
 
