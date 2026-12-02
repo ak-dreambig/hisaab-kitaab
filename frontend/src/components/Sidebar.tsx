@@ -23,7 +23,6 @@ import {
 } from '@/lib/api'
 import type { Lang, Strings } from '@/lib/i18n'
 import type { View } from '@/lib/views'
-import { BabEKhyberLogo } from './BabEKhyberLogo'
 import { Button } from '@/components/ui/button'
 
 export type AppView = 'chat' | View
@@ -197,7 +196,13 @@ export function Sidebar({
             title={t.newChat}
             className="flex min-w-0 items-center gap-2.5 rounded-lg text-start focus-visible:outline-2 focus-visible:outline-focus"
           >
-            <BabEKhyberLogo size={40} className="shrink-0 text-primary" />
+            <img
+              src="/bab-e-khyber-gate.png"
+              alt="Bab-e-Khyber gate"
+              width={40}
+              height={22}
+              className="shrink-0"
+            />
             <span
               className="block font-serif text-xl font-semibold leading-tight text-ink"
               style={
