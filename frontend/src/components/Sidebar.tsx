@@ -199,8 +199,8 @@ export function Sidebar({
             <img
               src="/bab-e-khyber-gate.png"
               alt="Bab-e-Khyber gate"
-              width={40}
-              height={22}
+              width={48}
+              height={26}
               className="shrink-0"
             />
             <span
