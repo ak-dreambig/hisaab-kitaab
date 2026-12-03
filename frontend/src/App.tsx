@@ -499,7 +499,7 @@ export default function App() {
       </a>
 
       {/* Desktop sidebar */}
-      <div className="hidden lg:block">
+      <div className="hidden min-h-0 lg:flex">
         <Sidebar
           lang={lang}
           t={t}

@@ -138,7 +138,7 @@ export function Sidebar({
 
   if (collapsed) {
     return (
-      <aside className="hidden w-14 shrink-0 flex-col items-center border-r border-border bg-surface py-3 lg:flex">
+      <aside className="hidden h-full w-14 shrink-0 flex-col items-center border-r border-border bg-surface py-3 lg:flex">
         <Button
           variant="ghost"
           size="icon"
@@ -186,7 +186,7 @@ export function Sidebar({
   }
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col border-r border-border bg-surface">
+    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-border bg-surface">
       <div className="border-b border-border px-4 pb-3 pt-4">
         <div className="flex items-start justify-between gap-2">
           <button
