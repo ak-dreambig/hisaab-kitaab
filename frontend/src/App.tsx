@@ -391,8 +391,9 @@ export default function App() {
         abortRef.current = null
         setStreaming(false)
       } finally {
-        // If the paced reveal is still running, leave streaming on;
-        // finalizeStream turns it off once the text is fully shown.
+        // If the paced reveal is still running, leave streaming on and leave
+        // the buffer alone; finalizeStream turns streaming off once the text
+        // is fully shown. Only clear the buffer when no reveal is pending.
         // If the stream ended with no done event, stop the reveal and
         // leave whatever partial text was shown.
         if (typeTimerRef.current !== null && !streamDoneRef.current) {
@@ -400,10 +401,11 @@ export default function App() {
           updateAssistant(assistantId, { status: 'done', statusText: undefined })
           abortRef.current = null
           setStreaming(false)
+          tokenBufferRef.current = ''
         } else if (typeTimerRef.current === null) {
           setStreaming(false)
+          tokenBufferRef.current = ''
         }
-        tokenBufferRef.current = ''
       }
     },
     [activeId, streaming, queryClient, updateAssistant],
