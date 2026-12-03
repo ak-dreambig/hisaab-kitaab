@@ -88,8 +88,13 @@ export function AssistantMessage({
 
       <div className="mt-2.5 ps-0 sm:ps-9">
         {streaming && !data.answer && !error ? (
-          <p className="text-[15px] text-muted">
-            <span className="stream-cursor"> </span>
+          <p className="flex items-center gap-2.5 py-1 text-[15px] text-muted">
+            <span className="thinking-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="sr-only">Thinking</span>
           </p>
         ) : null}
 

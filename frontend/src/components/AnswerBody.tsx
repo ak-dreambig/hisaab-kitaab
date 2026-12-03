@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { Children, useMemo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { SourceOut } from '@/lib/api'
@@ -20,7 +20,7 @@ export function CitationPill({
       onClick={() => onSelect?.(source)}
       aria-label={`Source ${n}: ${source.document}, ${source.section}`}
       title={`${source.document}, ${source.section}, page ${source.page}`}
-      className="mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded-md border border-primary/40 bg-primary/5 px-1.5 align-baseline text-[13px] font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-focus"
+      className="mx-0.5 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full border border-primary/40 bg-primary/5 px-1.5 align-baseline text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-focus"
     >
       {n}
     </button>
@@ -57,17 +57,30 @@ const markdownComponents = {
   h3: ({ ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3 {...props} className="mb-1.5 mt-4 font-serif text-lg font-semibold leading-snug text-ink" />
   ),
-  p: ({ ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p {...props} className="my-2.5 first:mt-0 last:mb-0" />
-  ),
+  p: ({ children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => {
+    const text = Children.toArray(children)
+      .map((c) => (typeof c === 'string' ? c : ''))
+      .join('')
+    if (text.trimStart().startsWith('In short')) {
+      return (
+        <p
+          {...props}
+          className="my-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 leading-relaxed"
+        >
+          {children}
+        </p>
+      )
+    }
+    return <p {...props} className="my-3 first:mt-0 last:mb-0">{children}</p>
+  },
   ul: ({ ...props }: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul {...props} className="my-2.5 list-disc space-y-1.5 pl-5" />
+    <ul {...props} className="my-3 list-disc space-y-2 pl-6" />
   ),
   ol: ({ ...props }: React.HTMLAttributes<HTMLOListElement>) => (
-    <ol {...props} className="my-2.5 list-decimal space-y-1.5 pl-5" />
+    <ol {...props} className="my-3 list-decimal space-y-2 pl-6" />
   ),
   li: ({ ...props }: React.HTMLAttributes<HTMLLIElement>) => (
-    <li {...props} className="leading-relaxed" />
+    <li {...props} className="leading-relaxed ps-1" />
   ),
 }
 

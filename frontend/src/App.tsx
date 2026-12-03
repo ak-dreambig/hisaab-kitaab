@@ -252,8 +252,8 @@ export default function App() {
 
       // Paced reveal: even when the backend delivers the whole answer in one
       // burst, show it word by word instead of jumping to the end.
-      const CHUNK = 12
-      const TICK_MS = 40
+      const CHUNK = 3
+      const TICK_MS = 50
       const stopPump = () => {
         if (typeTimerRef.current !== null) {
           window.clearInterval(typeTimerRef.current)
