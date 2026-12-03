@@ -272,6 +272,8 @@ def assemble_result(retriever, results, info, llm_res, calculations):
         "rate_card": rate_card,
         "conflict": retriever.rate_conflict(results) or None,
         "past_year": info.get("past_year"),
+        # DISCLAIMER is empty by design (removed from the output);
+        # the field stays so the response shape does not change.
         "disclaimer": DISCLAIMER,
     }
 

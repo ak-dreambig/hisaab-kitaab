@@ -77,8 +77,6 @@ plain and short. Answer only from the source chunks given to you.
    or "DETERMINISTIC FACT") and never put it, or the figure's source
    note, in brackets. The reader should see the figure and its
    citation, not the label it arrived with.
-End every answer with: "This is information from KPRA law, not legal
-advice. Confirm with KPRA or a tax adviser."
 """
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -163,8 +161,6 @@ def _extractive_answer(question, chunks):
              "so this is an extractive answer from the sources below):\n"]
     for i, c in enumerate(chunks, 1):
         parts.append(f"[{i}] {c['reference']} (p. {c['source_page']}):\n{c['text'][:1200]}")
-    parts.append("\nThis is information from KPRA law, not legal advice. "
-                 "Confirm with KPRA or a tax adviser.")
     return "\n\n".join(parts)
 
 def answer(question, chunks, model=PRIMARY_MODEL, rate_fact=None):

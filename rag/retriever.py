@@ -349,6 +349,4 @@ def format_sources(results):
         lines.append(f"[{i}] {c['reference']} (p. {c['source_page']}, score {c['score']})")
     return "\n".join(lines)
 
-DISCLAIMER = ("Disclaimer: this is information from KPRA law as in the documents "
-              "provided, not legal advice. Confirm with KPRA or a tax adviser, "
-              "especially for filing deadlines, penalties and appeals.")
+DISCLAIMER = ""
