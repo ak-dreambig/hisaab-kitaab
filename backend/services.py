@@ -241,11 +241,24 @@ def strip_fact_markers(answer: str) -> str:
     return re.sub(r"[ \t]{2,}", " ", cleaned).strip()
 
 
+# A retrieved chunk only counts as a real source when its score clears
+# this bar. A greeting or a vague word scores around 0.05, a real
+# question around 0.25 and up, so 0.15 sits cleanly between them.
+# Below the bar the answer still comes from the model (greeting back
+# or a clarifying question), but no source cards are shown, because
+# the chunks did not really match the question.
+MIN_SOURCE_SCORE = 0.15
+
+
 def assemble_result(retriever, results, info, llm_res, calculations):
     """Combine retrieved sources + LLM answer + deterministic calculations
     into the AskResponse payload (minus conversation_id). Shared by the
     REST path and the SSE stream so both return identical shapes."""
-    sources = [source_out(c, i + 1) for i, c in enumerate(results)]
+    top = max((c.get("score", 0) for c in results), default=0)
+    if top < MIN_SOURCE_SCORE:
+        sources = []
+    else:
+        sources = [source_out(c, i + 1) for i, c in enumerate(results)]
     rate_card = None
     for c in calculations:
         if c["kind"] == "tax":

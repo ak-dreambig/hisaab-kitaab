@@ -221,7 +221,13 @@ async def _ask_stream_events(req: AskRequest, request: Request):
                 cc = dict(sched)
                 cc["score"] = results[-1].get("score", 0) if results else 0
                 results = results[:req.k - 1] + [cc] if len(results) >= req.k else results + [cc]
-        sources = [services.source_out(c, i + 1) for i, c in enumerate(results)]
+        # Same bar as services.assemble_result: when nothing really
+        # matches (a greeting, a vague word), show no source cards.
+        top = max((c.get("score", 0) for c in results), default=0)
+        if top < services.MIN_SOURCE_SCORE:
+            sources = []
+        else:
+            sources = [services.source_out(c, i + 1) for i, c in enumerate(results)]
         yield _sse({"type": "status", "stage": "found_sources",
                     "detail": f"Found {len(sources)} source(s)."})
         yield _sse({"type": "sources", "sources": sources})
