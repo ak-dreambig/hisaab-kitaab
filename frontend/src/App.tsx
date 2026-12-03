@@ -251,9 +251,10 @@ export default function App() {
       shownRef.current = 0
 
       // Paced reveal: even when the backend delivers the whole answer in one
-      // burst, show it word by word instead of jumping to the end.
-      const CHUNK = 3
-      const TICK_MS = 50
+      // burst, show it a few characters at a time, very slowly, instead of
+      // jumping to the end. No word extension, so the pace stays steady.
+      const CHUNK = 2
+      const TICK_MS = 70
       const stopPump = () => {
         if (typeTimerRef.current !== null) {
           window.clearInterval(typeTimerRef.current)
@@ -294,12 +295,8 @@ export default function App() {
           if (streamDoneRef.current) finalizeStream()
           return
         }
-        // Reveal up to CHUNK chars, extended to the next space so words appear whole.
-        let take = Math.min(CHUNK, buf.length)
-        if (take < buf.length) {
-          const sp = buf.indexOf(' ', take)
-          if (sp !== -1 && sp - take < 12) take = sp + 1
-        }
+        // Reveal exactly CHUNK chars per tick, so the pace stays slow and steady.
+        const take = Math.min(CHUNK, buf.length)
         const text = buf.slice(0, take)
         tokenBufferRef.current = buf.slice(take)
         shownRef.current += text.length
