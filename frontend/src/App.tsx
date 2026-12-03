@@ -3,7 +3,6 @@ import { ArrowDown, FileText, Languages, Menu, Moon, Sun, WifiOff, X } from 'luc
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { CalculationOut, SourceOut } from '@/lib/api'
 import { getConversation, getHealth, streamAsk } from '@/lib/api'
-import { clientVague, CLARIFY_TEXT } from '@/lib/vague'
 import type { Lang } from '@/lib/i18n'
 import { LANG_KEY, STRINGS, readLang } from '@/lib/i18n'
 import { Sidebar } from '@/components/Sidebar'
@@ -222,25 +221,8 @@ export default function App() {
         }
         setMessages((prev) => [...prev, userMsg, { ...emptyAssistant(q), id: assistantId }])
       }
-      // Greeting or vague one-liner: answer instantly on the site, no backend call.
-      const vagueKind = clientVague(q)
-      if (vagueKind) {
-        const text = CLARIFY_TEXT[vagueKind]
-        updateAssistant(assistantId, {
-          content: text,
-          answer: text,
-          sources: [],
-          calculations: [],
-          rateCard: null,
-          conflict: null,
-          mode: 'clarify',
-          disclaimer: '',
-          usedNumbers: null,
-          status: 'done',
-          statusText: undefined,
-        })
-        return
-      }
+      // Greetings and vague questions go to the backend like any other
+      // question; the model answers them from the system prompt.
       setStreaming(true)
       setNearBottom(true)
       const controller = new AbortController()
@@ -251,10 +233,9 @@ export default function App() {
       shownRef.current = 0
 
       // Paced reveal: even when the backend delivers the whole answer in one
-      // burst, show it a few characters at a time, very slowly, instead of
-      // jumping to the end. No word extension, so the pace stays steady.
-      const CHUNK = 2
-      const TICK_MS = 70
+      // burst, show it gradually instead of jumping to the end.
+      const CHUNK = 8
+      const TICK_MS = 40
       const stopPump = () => {
         if (typeTimerRef.current !== null) {
           window.clearInterval(typeTimerRef.current)

@@ -36,7 +36,6 @@ from rate_table import (  # noqa: E402
     default_surcharge, withholding_rate, load_table,
     restaurant_payment_split, prior_service_context, PAYMENT_WORDS,
 )
-from query_norm import normalize_query, parse_amount  # noqa: E402
 from ask import RATE_WORDS, PENALTY_WORDS  # noqa: E402 - triggers only, logic stays in ask.py
 
 # Sources for the coded penalty / surcharge rules (see rate_table.py).
@@ -290,73 +289,7 @@ def resolve_question(question, prior_question=None):
     return f"{q} {ctx}"
 
 
-GREETINGS = {
-    "hello", "hi", "salam", "salaam", "aoa", "assalam", "assalamualaikum",
-    "assalam-o-alaikum", "hey", "good morning", "good afternoon",
-    "good evening", "adab", "salam alaikum",
-}
-# Service nouns the RAG can answer about (retriever SERVICE_NOUNS plus
-# rate-table keywords). A question naming one is never vague.
-SERVICE_NOUNS = {
-    "restaurant", "hotel", "telecom", "construction", "health", "hospital",
-    "beauty", "salon", "barber", "gym", "digital", "software", "advertisement",
-    "advertising", "courier", "rent", "car", "ride", "marketplace", "trading",
-    "laboratory", "lab", "doctor", "lawyer", "wedding", "marriage", "catering",
-    "transport", "travel", "agent", "insurance", "bank", "banking", "security",
-    "architect", "engineer", "consultant", "call", "franchise", "event",
-    "cinema", "parking", "valuation", "saloon", "parlour", "parlor",
-    "shop", "freelancer", "school", "clinic", "pharmacy", "petrol",
-}
-TOPIC_WORDS = {
-    "rate", "rates", "penalty", "penalties", "return", "deadline", "deadlines",
-    "registration", "register", "refund", "withholding", "withhold", "exempt",
-    "exemption", "invoice", "surcharge", "appeal", "audit", "threshold",
-    "payment", "pay", "file", "filing", "due", "adjustment", "input",
-}
-QUESTION_WORDS = {
-    "how", "what", "when", "where", "why", "which", "who", "whose",
-    "kitna", "kitne", "kitni", "kab", "kya", "kis", "kaise", "konsa",
-}
 
-
-def _tokens(q):
-    return set(re.findall(r"[a-z]{2,}", q.lower()))
-
-
-def is_vague(question):
-    """None when the question is answerable; otherwise 'greeting',
-    'empty' or 'vague'. Deterministic, no Groq call and no retrieval,
-    so a one-word question gets a short clarifying reply instead of a
-    dump of source excerpts. Runs on the resolved question, so a
-    follow-up that inherited a service from the prior turn is never
-    flagged."""
-    q = normalize_query(question or "")
-    q = re.sub(r"[^\w\s]", " ", q.lower())
-    q = re.sub(r"\s+", " ", q).strip()
-    if not q:
-        return "empty"
-    if q in GREETINGS:
-        return "greeting"
-    toks = _tokens(q)
-    greet_toks = set()
-    for g in GREETINGS:
-        greet_toks |= set(re.findall(r"[a-z]{2,}", g))
-    if toks and toks <= greet_toks:
-        return "greeting"
-    if len(toks) <= 2 and not (toks & SERVICE_NOUNS) and parse_amount(q) is None:
-        return "vague"  # "tax", "rates", "tax rates"
-    if not (toks & SERVICE_NOUNS) and not (toks & TOPIC_WORDS):
-        return "vague"  # no service and no topic, e.g. "tax on my bill"
-    if "about" in toks and not (toks & SERVICE_NOUNS) and not (toks & QUESTION_WORDS):
-        return "vague"  # "tell me about tax": a topic, not a question
-    return None
-
-
-CLARIFY = {
-    "greeting": "Hello! I can help with KPRA sales tax on services: rates, deadlines, penalties and registration. What would you like to know?",
-    "vague": "Happy to help. Which service is this about, and what do you want to know: the rate, a deadline, or something else?",
-    "empty": "Could you tell me a bit more? For example, which service, and what you want to know, like the tax rate on a restaurant bill.",
-}
 
 
 async def stream_llm_answer(question, results, facts_text):
@@ -403,22 +336,11 @@ def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None
     resolve_question); the stored history keeps the original question.
     Live default retrieval is blend (TF-IDF + ONNX dense, 50/50): on
     messy real-user prompts blend scores 15/15 against TF-IDF 9/15.
-    A vague question or a greeting returns a short clarifying reply
-    (mode "clarify", no sources) without retrieval or a Groq call.
+    A greeting or a vague question goes to the model like any other
+    question; the system prompt tells it to greet back or ask a
+    clarifying question in its own words.
     """
     effective_q = resolve_question(question, prior_question)
-    vague = is_vague(effective_q)
-    if vague:
-        return {
-            "answer": CLARIFY[vague],
-            "mode": "clarify",
-            "sources": [],
-            "calculations": [],
-            "rate_card": None,
-            "conflict": None,
-            "past_year": None,
-            "disclaimer": DISCLAIMER,
-        }
     if mode is None:
         mode = "blend"
     search_q = effective_q
@@ -426,19 +348,12 @@ def run_ask(retriever, question, k=5, include_past=None, mode=None, filters=None
         search_q = f"{effective_q} {filters['service_category']}"
     results, info = retriever.search(search_q, k=k, include_past=include_past,
                                      mode=mode)
-    if not results:
-        return {
-            "answer": ("No relevant chunks were found in the KPRA corpus for "
-                       "this question. I cannot answer it from the documents "
-                       "provided."),
-            "mode": "no-sources",
-            "sources": [],
-            "calculations": [],
-            "rate_card": None,
-            "conflict": None,
-            "past_year": info.get("past_year"),
-            "disclaimer": DISCLAIMER,
-        }
+    # Even when retrieval finds nothing, the question still goes to the
+    # model. A greeting or a vague question has no relevant chunks, and
+    # the system prompt tells the model to greet back or ask a
+    # clarifying question in its own words; a real question with no
+    # sources gets a plain "cannot answer from the documents" reply
+    # from the model instead of a hardcoded template.
     facts_text, calculations = build_deterministic_facts(effective_q)
     # If a rate row drove the answer, make sure the Second Schedule window
     # it cites is among the sources, or the source cards will not support

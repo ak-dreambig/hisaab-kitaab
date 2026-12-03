@@ -188,28 +188,9 @@ async def _ask_stream_events(req: AskRequest, request: Request):
         # previous turn). The stored history keeps the original.
         effective_q = services.resolve_question(
             req.question, _prior_question(req.conversation_id))
-        # Vague or greeting: short clarifying reply, no retrieval and
-        # no Groq call. Emitted as a normal done event (mode "clarify",
-        # no sources), so the frontend renders it as a regular answer.
-        vague = services.is_vague(effective_q)
-        if vague:
-            result = {
-                "answer": services.CLARIFY[vague],
-                "mode": "clarify",
-                "sources": [],
-                "calculations": [],
-                "rate_card": None,
-                "conflict": None,
-                "past_year": None,
-                "disclaimer": services.DISCLAIMER,
-            }
-            cid = store.save_turn(req.conversation_id, req.question, result)
-            yield _sse({"type": "done", "conversation_id": cid,
-                        "answer": result["answer"], "citations": [],
-                        "rate_card": None, "calculations": [],
-                        "sources": [], "mode": "clarify",
-                        "disclaimer": services.DISCLAIMER, "conflict": None})
-            return
+        # A greeting or a vague question goes to the model like any
+        # other question; the system prompt tells it to greet back or
+        # ask a clarifying question in its own words.
         search_q = effective_q
         if req.filters and req.filters.get("service_category"):
             search_q = f"{effective_q} {req.filters['service_category']}"
@@ -218,26 +199,10 @@ async def _ask_stream_events(req: AskRequest, request: Request):
         results, info = await asyncio.to_thread(
             retriever.search, search_q, k=req.k,
             include_past=req.include_past, mode=req.mode or "blend")
-        if not results:
-            result = {
-                "answer": ("No relevant chunks were found in the KPRA corpus for "
-                           "this question. I cannot answer it from the documents "
-                           "provided."),
-                "mode": "no-sources",
-                "sources": [],
-                "calculations": [],
-                "rate_card": None,
-                "conflict": None,
-                "past_year": info.get("past_year"),
-                "disclaimer": services.DISCLAIMER,
-            }
-            cid = store.save_turn(req.conversation_id, req.question, result)
-            yield _sse({"type": "done", "conversation_id": cid,
-                        "answer": result["answer"], "citations": [],
-                        "rate_card": None, "calculations": [],
-                        "sources": [], "mode": "no-sources",
-                        "disclaimer": services.DISCLAIMER, "conflict": None})
-            return
+        # Even when retrieval finds nothing, the question still goes to
+        # the model. A greeting or a vague question has no relevant
+        # chunks, and the system prompt tells the model to greet back
+        # or ask a clarifying question in its own words.
         yield _sse({"type": "status", "stage": "generating",
                     "detail": "Drafting the answer..."})
         facts_text, calculations = await asyncio.to_thread(
