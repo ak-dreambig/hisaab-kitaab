@@ -3,6 +3,7 @@ import { ArrowDown, FileText, Languages, Menu, Moon, Sun, WifiOff, X } from 'luc
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { CalculationOut, SourceOut } from '@/lib/api'
 import { getConversation, getHealth, streamAsk } from '@/lib/api'
+import { clientVague, CLARIFY_TEXT } from '@/lib/vague'
 import type { Lang } from '@/lib/i18n'
 import { LANG_KEY, STRINGS, readLang } from '@/lib/i18n'
 import { Sidebar } from '@/components/Sidebar'
@@ -117,7 +118,19 @@ export default function App() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const tokenBufferRef = useRef('')
-  const rafRef = useRef<number | null>(null)
+  const typeTimerRef = useRef<number | null>(null)
+  const streamDoneRef = useRef(false)
+  const doneResultRef = useRef<{
+    conversation_id: string
+    answer: string
+    mode: string
+    sources: SourceOut[]
+    calculations: CalculationOut[]
+    rate_card: CalculationOut | null
+    conflict: string | null
+    disclaimer: string
+  } | null>(null)
+  const shownRef = useRef(0)
   const nearBottomRef = useRef(true)
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
 
@@ -209,17 +222,87 @@ export default function App() {
         }
         setMessages((prev) => [...prev, userMsg, { ...emptyAssistant(q), id: assistantId }])
       }
+      // Greeting or vague one-liner: answer instantly on the site, no backend call.
+      const vagueKind = clientVague(q)
+      if (vagueKind) {
+        const text = CLARIFY_TEXT[vagueKind]
+        updateAssistant(assistantId, {
+          content: text,
+          answer: text,
+          sources: [],
+          calculations: [],
+          rateCard: null,
+          conflict: null,
+          mode: 'clarify',
+          disclaimer: '',
+          usedNumbers: null,
+          status: 'done',
+          statusText: undefined,
+        })
+        return
+      }
       setStreaming(true)
       setNearBottom(true)
       const controller = new AbortController()
       abortRef.current = controller
       tokenBufferRef.current = ''
+      streamDoneRef.current = false
+      doneResultRef.current = null
+      shownRef.current = 0
 
-      const flushTokens = () => {
-        rafRef.current = null
-        const text = tokenBufferRef.current
-        if (!text) return
-        tokenBufferRef.current = ''
+      // Paced reveal: even when the backend delivers the whole answer in one
+      // burst, show it word by word instead of jumping to the end.
+      const CHUNK = 12
+      const TICK_MS = 40
+      const stopPump = () => {
+        if (typeTimerRef.current !== null) {
+          window.clearInterval(typeTimerRef.current)
+          typeTimerRef.current = null
+        }
+      }
+      const finalizeStream = () => {
+        stopPump()
+        const result = doneResultRef.current
+        if (!result) return
+        updateAssistant(assistantId, {
+          content: result.answer,
+          answer: result.answer,
+          sources: result.sources,
+          calculations: result.calculations,
+          rateCard: result.rate_card ?? null,
+          conflict: result.conflict ?? null,
+          mode: result.mode,
+          disclaimer: result.disclaimer,
+          usedNumbers: null,
+          status: 'done',
+          statusText: undefined,
+        })
+        if (result.conversation_id && result.conversation_id !== activeId) {
+          setActiveId(result.conversation_id)
+          const url = new URL(window.location.href)
+          url.searchParams.set('c', result.conversation_id)
+          window.history.replaceState(null, '', url)
+          setActiveTitle(q.length > 60 ? `${q.slice(0, 60)}…` : q)
+        }
+        queryClient.invalidateQueries({ queryKey: ['conversations'] })
+        abortRef.current = null
+        setStreaming(false)
+      }
+      const pumpTokens = () => {
+        const buf = tokenBufferRef.current
+        if (!buf) {
+          if (streamDoneRef.current) finalizeStream()
+          return
+        }
+        // Reveal up to CHUNK chars, extended to the next space so words appear whole.
+        let take = Math.min(CHUNK, buf.length)
+        if (take < buf.length) {
+          const sp = buf.indexOf(' ', take)
+          if (sp !== -1 && sp - take < 12) take = sp + 1
+        }
+        const text = buf.slice(0, take)
+        tokenBufferRef.current = buf.slice(take)
+        shownRef.current += text.length
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantId
@@ -227,6 +310,12 @@ export default function App() {
               : m,
           ),
         )
+        if (!tokenBufferRef.current && streamDoneRef.current) finalizeStream()
+      }
+      const ensurePump = () => {
+        if (typeTimerRef.current === null) {
+          typeTimerRef.current = window.setInterval(pumpTokens, TICK_MS)
+        }
       }
 
       try {
@@ -245,50 +334,47 @@ export default function App() {
             },
             onToken: (text) => {
               tokenBufferRef.current += text
-              if (rafRef.current === null) {
-                rafRef.current = requestAnimationFrame(flushTokens)
-              }
+              ensurePump()
             },
             onDone: (result) => {
-              if (rafRef.current !== null) {
-                cancelAnimationFrame(rafRef.current)
-                rafRef.current = null
-              }
-              tokenBufferRef.current = ''
               const calculations: CalculationOut[] = result.calculations ?? []
-              updateAssistant(assistantId, {
-                content: result.answer,
+              doneResultRef.current = {
+                conversation_id: result.conversation_id,
                 answer: result.answer,
+                mode: result.mode,
                 sources: result.sources,
                 calculations,
-                rateCard: result.rate_card ?? null,
+                rate_card: result.rate_card ?? null,
                 conflict: result.conflict ?? null,
-                mode: result.mode,
                 disclaimer: result.disclaimer,
-                usedNumbers: null,
-                status: 'done',
-                statusText: undefined,
-              })
-              if (result.conversation_id && result.conversation_id !== activeId) {
-                setActiveId(result.conversation_id)
-                const url = new URL(window.location.href)
-                url.searchParams.set('c', result.conversation_id)
-                window.history.replaceState(null, '', url)
-                setActiveTitle(q.length > 60 ? `${q.slice(0, 60)}…` : q)
               }
-              queryClient.invalidateQueries({ queryKey: ['conversations'] })
+              // If the streamed tokens did not cover the whole answer, queue the tail.
+              const accounted = shownRef.current + tokenBufferRef.current.length
+              if (result.answer.length > accounted) {
+                tokenBufferRef.current += result.answer.slice(accounted)
+              }
+              streamDoneRef.current = true
+              if (!tokenBufferRef.current) {
+                finalizeStream()
+              } else {
+                ensurePump()
+              }
             },
             onError: (message) => {
+              stopPump()
               updateAssistant(assistantId, {
                 status: 'error',
                 statusText: undefined,
                 error: message || 'The answer could not be generated.',
               })
+              abortRef.current = null
+              setStreaming(false)
             },
           },
           controller.signal,
         )
       } catch (err) {
+        stopPump()
         if (err instanceof DOMException && err.name === 'AbortError') {
           updateAssistant(assistantId, {
             status: 'stopped',
@@ -305,14 +391,22 @@ export default function App() {
                 : 'Could not reach the backend.',
           })
         }
-      } finally {
-        if (rafRef.current !== null) {
-          cancelAnimationFrame(rafRef.current)
-          rafRef.current = null
-        }
-        tokenBufferRef.current = ''
         abortRef.current = null
         setStreaming(false)
+      } finally {
+        // If the paced reveal is still running, leave streaming on;
+        // finalizeStream turns it off once the text is fully shown.
+        // If the stream ended with no done event, stop the reveal and
+        // leave whatever partial text was shown.
+        if (typeTimerRef.current !== null && !streamDoneRef.current) {
+          stopPump()
+          updateAssistant(assistantId, { status: 'done', statusText: undefined })
+          abortRef.current = null
+          setStreaming(false)
+        } else if (typeTimerRef.current === null) {
+          setStreaming(false)
+        }
+        tokenBufferRef.current = ''
       }
     },
     [activeId, streaming, queryClient, updateAssistant],
