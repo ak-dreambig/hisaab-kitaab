@@ -50,7 +50,8 @@ export function AssistantMessage({
   selectedSourceId?: string | null
 }) {
   const [copied, setCopied] = useState(false)
-  const noSources = data.mode === 'no-sources' || (!streaming && data.sources.length === 0)
+  const noSources =
+    data.mode === 'no-sources' || (!streaming && data.sources.length === 0 && !data.answer)
 
   const copyAnswer = async () => {
     try {
